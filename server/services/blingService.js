@@ -30,16 +30,30 @@ function mapBlingOrder(payload, requestedNumber) {
   const partProductCode = firstNonEmpty(...parts.map((line) => line?.produto?.codigo));
   const serviceLineCode = firstNonEmpty(...services.map((line) => line?.codigoProduto || line?.codigo));
   const partLineCode = firstNonEmpty(...parts.map((line) => line?.codigoProduto || line?.codigo));
+  const serviceDescription = firstNonEmpty(...services.map((line) => firstNonEmpty(
+    line?.descricao,
+    line?.nome,
+    line?.servico?.descricao,
+    line?.produto?.descricao,
+    line?.produto?.nome
+  )));
+  const partDescription = firstNonEmpty(...parts.map((line) => firstNonEmpty(
+    line?.descricao,
+    line?.nome,
+    line?.peca?.descricao,
+    line?.produto?.descricao,
+    line?.produto?.nome
+  )));
   const equipment = source.equipamento;
   const equipmentText = typeof equipment === 'string'
     ? equipment
-    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo);
+    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo, serviceDescription, partDescription);
   const equipmentObjectCode = typeof equipment === 'object' && equipment
     ? firstNonEmpty(equipment.codigo, equipment.codigoModelo, equipment.referencia)
     : '';
   const legacyItem = legacyItems[0] || {};
   const legacyProduct = legacyItem.produto || {};
-  const modelCode = firstNonEmpty(
+  const rawModelCode = firstNonEmpty(
     serviceProductCode,
     partProductCode,
     serviceLineCode,
@@ -52,8 +66,19 @@ function mapBlingOrder(payload, requestedNumber) {
     source.modelo,
     equipmentText
   );
+  const textualModelCode = [
+    serviceDescription,
+    partDescription,
+    equipmentText,
+    source.modelo,
+    legacyItem.modelo,
+    rawModelCode
+  ].find((value) => value && !/^\d+$/.test(String(value).trim()));
+  const modelCode = firstNonEmpty(textualModelCode, rawModelCode);
   const modelName = firstNonEmpty(
     equipmentText,
+    serviceDescription,
+    partDescription,
     legacyProduct.descricao,
     legacyProduct.nome,
     legacyItem.descricao,
@@ -78,7 +103,7 @@ function mapBlingOrder(payload, requestedNumber) {
       modelCode: String(modelCode),
       modelName: String(modelName),
       serialNumber: String(firstNonEmpty(source.numeroSerieEquipamento, source.numeroSerie, legacyItem.numeroSerie, legacyItem.serie)),
-      description: String(firstNonEmpty(source.observacoes, equipmentText, legacyItem.descricao, source.descricao))
+    description: String(firstNonEmpty(source.observacoes, equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
