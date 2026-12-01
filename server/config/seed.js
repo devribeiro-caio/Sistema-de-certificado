@@ -32,8 +32,7 @@ async function seedEquipmentCatalog() {
             { key: 'reading', label: 'Leitura', unit: '', required: false },
             { key: 'reference', label: 'Referencia', unit: '', required: false },
             { key: 'uncertainty', label: 'Incerteza', unit: '', required: false }
-          ],
-          active: true
+          ]
         }
       },
       { upsert: true, setDefaultsOnInsert: true }
