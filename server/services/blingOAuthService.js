@@ -115,10 +115,10 @@ async function exchangeCode(code) {
   if (!process.env.BLING_CLIENT_ID || !process.env.BLING_CLIENT_SECRET) {
     throw integrationError('Configure BLING_CLIENT_ID e BLING_CLIENT_SECRET no Render.', 503);
   }
-  const body = new URLSearchParams({ grant_type: 'authorization_code', code: String(code), redirect_uri: redirectUri(), enable_jwt: '1' });
+  const body = new URLSearchParams({ grant_type: 'authorization_code', code: String(code), redirect_uri: redirectUri() });
   const response = await axios.post(tokenUrl, body.toString(), {
     auth: { username: process.env.BLING_CLIENT_ID, password: process.env.BLING_CLIENT_SECRET },
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'enable-jwt': '1' },
     timeout: 15000
   });
   return saveTokens(response.data);
@@ -138,7 +138,7 @@ async function performRefresh() {
   try {
     const response = await axios.post(tokenUrl, body.toString(), {
       auth: { username: process.env.BLING_CLIENT_ID, password: process.env.BLING_CLIENT_SECRET },
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'enable-jwt': '1' },
       timeout: 15000
     });
     await saveTokens(response.data);

@@ -36,7 +36,7 @@ A integracao importa uma ordem de servico pela API v3 oficial: primeiro consulta
 1. No portal de desenvolvedores do Bling, cadastre exatamente a URL configurada em `BLING_REDIRECT_URI`.
 2. Salve as variaveis no Render e faca o deploy da versao corrigida.
 3. Acesse `https://SEU-DOMINIO/api/bling/oauth/start`, entre no Bling e autorize a aplicacao.
-4. A tela “Bling conectado” confirma que os tokens foram salvos. O access token e o refresh token ficam cifrados no MongoDB; o sistema renova o access token automaticamente antes do vencimento.
+4. A tela “Bling conectado” confirma que os tokens foram salvos. O access token e o refresh token ficam cifrados no MongoDB; o sistema renova o access token automaticamente antes do vencimento. O header `enable-jwt: 1` é enviado na troca e na renovacao dos tokens.
 5. Nao altere `BLING_TOKEN_ENCRYPTION_KEY` (nem a chave de fallback) depois da conexao. Se ela for trocada, os tokens ja salvos nao poderao ser decifrados e sera necessario reconectar.
 
 A consulta de uma OS nao encontrada no cache usa a listagem oficial por numero e importa os dados do detalhe para o cache local. O endpoint `POST /api/bling/orders/sync` continua disponivel para uma integracao autorizada enviar uma OS manualmente.
