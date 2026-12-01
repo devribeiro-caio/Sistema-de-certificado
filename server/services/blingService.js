@@ -19,12 +19,29 @@ function asArray(value) {
   return value ? [value] : [];
 }
 
+async function findBlingProduct(baseUrl, code) {
+  const normalizedCode = String(code || '').trim();
+  if (!normalizedCode) return null;
+  try {
+    const payload = await blingGet(
+      `${baseUrl}/produtos`,
+      { codigo: normalizedCode, pagina: 1, limite: 20 },
+      'consultar o produto do equipamento'
+    );
+    const products = Array.isArray(payload?.data) ? payload.data : Array.isArray(payload) ? payload : [];
+    return products.find((product) => String(product?.codigo || '').trim() === normalizedCode) || products[0] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
 function mapBlingOrder(payload, requestedNumber) {
   const source = payload?.data || payload || {};
   const customer = source.contato || source.cliente || {};
   const services = asArray(source.servicos);
   const parts = asArray(source.pecas);
   const legacyItems = asArray(source.itens || source.equipamentos);
+  const linkedProduct = source.produtoBling || {};
 
   const serviceProductCode = firstNonEmpty(...services.map((line) => line?.produto?.codigo));
   const partProductCode = firstNonEmpty(...parts.map((line) => line?.produto?.codigo));
@@ -36,7 +53,7 @@ function mapBlingOrder(payload, requestedNumber) {
     line?.servico?.descricao,
     line?.produto?.descricao,
     line?.produto?.nome
-  )));
+  )), linkedProduct.descricao, linkedProduct.nome, linkedProduct.descricaoCurta, linkedProduct.modelo);
   const partDescription = firstNonEmpty(...parts.map((line) => firstNonEmpty(
     line?.descricao,
     line?.nome,
@@ -64,6 +81,7 @@ function mapBlingOrder(payload, requestedNumber) {
     legacyItem.codigo,
     legacyItem.modelo,
     source.modelo,
+    linkedProduct.codigo,
     equipmentText
   );
   const textualModelCode = [
@@ -218,7 +236,14 @@ async function resolveServiceOrder(number) {
     undefined,
     'consultar os detalhes da ordem de servico'
   );
-  const mapped = mapBlingOrder(detailPayload, normalizedNumber);
+  let mapped = mapBlingOrder(detailPayload, normalizedNumber);
+  if (/^\d+$/.test(String(mapped.equipment?.modelCode || '').trim())) {
+    const product = await findBlingProduct(baseUrl, mapped.equipment.modelCode);
+    if (product) {
+      const source = detailPayload?.data || detailPayload || {};
+      mapped = mapBlingOrder({ ...source, produtoBling: product }, normalizedNumber);
+    }
+  }
   if (!mapped.blingId) mapped.blingId = String(blingId);
   return (await cacheMappedOrder(mapped, 'BLING')).populate('customer');
 }
