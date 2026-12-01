@@ -142,7 +142,7 @@ async function blingGet(url, params, action) {
   }
   const options = (token) => ({
     params,
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'enable-jwt': '1' },
     timeout: 15000
   });
 

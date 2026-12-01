@@ -76,7 +76,7 @@ function authorizationUrl() {
   if (!process.env.BLING_CLIENT_ID || !process.env.BLING_CLIENT_SECRET) {
     throw integrationError('Configure BLING_CLIENT_ID e BLING_CLIENT_SECRET no Render.', 503);
   }
-  const query = new URLSearchParams({ response_type: 'code', client_id: process.env.BLING_CLIENT_ID, state: makeState() });
+  const query = new URLSearchParams({ response_type: 'code', client_id: process.env.BLING_CLIENT_ID, redirect_uri: redirectUri(), state: makeState() });
   return `${authorizeUrl}?${query.toString()}`;
 }
 
@@ -115,7 +115,7 @@ async function exchangeCode(code) {
   if (!process.env.BLING_CLIENT_ID || !process.env.BLING_CLIENT_SECRET) {
     throw integrationError('Configure BLING_CLIENT_ID e BLING_CLIENT_SECRET no Render.', 503);
   }
-  const body = new URLSearchParams({ grant_type: 'authorization_code', code: String(code), redirect_uri: redirectUri() });
+  const body = new URLSearchParams({ grant_type: 'authorization_code', code: String(code), redirect_uri: redirectUri(), enable_jwt: '1' });
   const response = await axios.post(tokenUrl, body.toString(), {
     auth: { username: process.env.BLING_CLIENT_ID, password: process.env.BLING_CLIENT_SECRET },
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
