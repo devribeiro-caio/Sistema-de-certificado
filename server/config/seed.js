@@ -20,6 +20,7 @@ async function seedEquipmentCatalog() {
     await CertificateTemplate.findOneAndUpdate(
       { equipmentModel: model._id },
       {
+        $set: { active: true },
         $setOnInsert: {
           title: `Certificado - ${entry.name}`,
           revision: 'PENDENTE',
