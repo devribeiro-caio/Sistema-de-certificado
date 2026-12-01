@@ -4,6 +4,42 @@ const Customer = require('../models/Customer');
 const EquipmentModel = require('../models/EquipmentModel');
 const CertificateTemplate = require('../models/CertificateTemplate');
 const ServiceOrder = require('../models/ServiceOrder');
+const equipmentCatalog = require('./equipment-catalog.json');
+
+async function seedEquipmentCatalog() {
+  for (const entry of equipmentCatalog) {
+    const model = await EquipmentModel.findOneAndUpdate(
+      { code: entry.code },
+      {
+        $setOnInsert: { name: entry.name, manufacturer: entry.manufacturer || 'Formis' },
+        $addToSet: { aliases: { $each: entry.aliases || [] } }
+      },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
+    );
+
+    await CertificateTemplate.findOneAndUpdate(
+      { equipmentModel: model._id },
+      {
+        $setOnInsert: {
+          title: `Certificado - ${entry.name}`,
+          revision: 'PENDENTE',
+          templateKey: 'generic-imported',
+          sourceDirectory: entry.sourceDirectory,
+          importStatus: 'PENDING_MAPPING',
+          introText: 'Modelo importado do catalogo de certificados de 2026. O mapeamento especifico dos campos deve ser conferido antes da emissao.',
+          measurementFields: [
+            { key: 'reading', label: 'Leitura', unit: '', required: false },
+            { key: 'reference', label: 'Referencia', unit: '', required: false },
+            { key: 'uncertainty', label: 'Incerteza', unit: '', required: false }
+          ],
+          active: true
+        }
+      },
+      { upsert: true, setDefaultsOnInsert: true }
+    );
+  }
+  console.log(`Catalogo de equipamentos carregado: ${equipmentCatalog.length} modelos.`);
+}
 
 async function seedDatabase() {
   const email = String(process.env.ADMIN_EMAIL || 'lab@formis.com.br').toLowerCase();
@@ -64,6 +100,7 @@ async function seedDatabase() {
     } },
     { upsert: true, setDefaultsOnInsert: true }
   );
+  await seedEquipmentCatalog();
   await ServiceOrder.findOneAndUpdate(
     { number: 'OS-2026-0001' },
     { $setOnInsert: { customer: customer._id, equipment: { modelCode: 'FOR-550', modelName: model.name, serialNumber: 'FOR550-0001', description: 'Termometro infravermelho para calibracao' }, openedAt: new Date(), source: 'DEMO' } },

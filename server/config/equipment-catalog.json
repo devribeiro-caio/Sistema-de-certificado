@@ -1,0 +1,1214 @@
+﻿[
+    {
+        "code":  "ANEMOMETRO",
+        "name":  "Anemômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "ANEMOMETRO",
+                        "ANEMÔMETRO",
+                        "ANENOMETRO",
+                        "HK1914665",
+                        "HK1915836",
+                        "HT-9830",
+                        "Q842201",
+                        "Q903563",
+                        "REV.01",
+                        "TAD-500",
+                        "TERMO ANEMOMETRO",
+                        "TERMO ANEMOMETRO SAFE 200",
+                        "TERMOANEMOMETRO"
+                    ],
+        "sourceDirectory":  "Anemômetro"
+    },
+    {
+        "code":  "ALTIMETER",
+        "name":  "Barômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "ALTIMETER",
+                        "BAFOMETRO",
+                        "BAFOMETRO DIGITAL",
+                        "BAROMETRO",
+                        "BARÔMETRO"
+                    ],
+        "sourceDirectory":  "Barômetro"
+    },
+    {
+        "code":  "BOMBA-DE-AMOSTRAGEM",
+        "name":  "Bomba de Amostragem",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "ACC00656",
+                        "ACCURA",
+                        "ACCURA 2",
+                        "ACCURA 3",
+                        "ACCURA 4",
+                        "ACCURA2",
+                        "AOO00248",
+                        "BAP-6000",
+                        "BDX II",
+                        "BDX II- 20240603042",
+                        "BDX-II",
+                        "BOMBA DE AMOSTRAGEM",
+                        "GILAIR",
+                        "GILAIR-5",
+                        "II",
+                        "MICRO",
+                        "TSI",
+                        "TURAM",
+                        "TURAN"
+                    ],
+        "sourceDirectory":  "Bomba de Amostragem"
+    },
+    {
+        "code":  "CALIBRADOR-DE-RUIDO-REV",
+        "name":  "Calibrador de ruído - Rev",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "37000535XLSM",
+                        "CAL0000000822",
+                        "CALIBRADOR DE RUIDO",
+                        "CALIBRADOR DE RUÍDO",
+                        "CALIBRADOR DE RUIDO - REV",
+                        "CALIBRADOR DE RUÍDO - REV",
+                        "NUMERO DE SERIE",
+                        "NÚMERO DE SÉRIE",
+                        "QE7040044",
+                        "REV.01"
+                    ],
+        "sourceDirectory":  "Calibrador de ruído - Rev"
+    },
+    {
+        "code":  "CALIBRADOR-DE-VAZAO",
+        "name":  "Calibrador de vazão",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "CALIBRADOR ANALOGICO DE ALTA VAZAO",
+                        "CALIBRADOR ANALÓGICO DE ALTA VAZÃO",
+                        "CALIBRADOR ANALOGICO DE BAIXA VAZAO",
+                        "CALIBRADOR ANALÓGICO DE BAIXA VAZÃO",
+                        "CALIBRADOR DE BOMBA DE AMOSTRAGEM CR4",
+                        "CALIBRADOR DE BOMBA DE AMOSTRAGEM TSI 4146",
+                        "CALIBRADOR DE VAZAO",
+                        "CALIBRADOR DE VAZÃO",
+                        "CALIBRADOR DE VAZAO 23001954",
+                        "CALIBRADOR PARA BAIXA VAZAO",
+                        "CALIBRADOR PARA BAIXA VAZÃO",
+                        "CR4"
+                    ],
+        "sourceDirectory":  "Calibrador de vazão"
+    },
+    {
+        "code":  "CRONOMETRO",
+        "name":  "Cronômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "CRONOMETRO",
+                        "CRONÔMETRO",
+                        "CRONOMETRO DIGITAL",
+                        "TIMER"
+                    ],
+        "sourceDirectory":  "Cronômetro"
+    },
+    {
+        "code":  "DATALOGGER-FOR173",
+        "name":  "Datalogger.for173",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DATALOGGER",
+                        "DATALOGGER.FOR173",
+                        "HE17XN0839",
+                        "HE17XN6545",
+                        "HE17XN6547",
+                        "HE17XN6548",
+                        "HE17XN6549",
+                        "HE17XN6552",
+                        "HE17XN6555",
+                        "HE17XN6556",
+                        "HE17XN6557",
+                        "HE17XN6558",
+                        "HE17XN6563",
+                        "HE17XN6564",
+                        "HE17XN6565",
+                        "HE17XN6566",
+                        "HE17XN6569",
+                        "HE17XN6571",
+                        "HE17XN6572",
+                        "HE17XN6575",
+                        "HE17XN6580",
+                        "HE17XN6584",
+                        "HE17XN6593",
+                        "HE17XN6594",
+                        "HE17XN6595",
+                        "HE17XN6598",
+                        "HE17XN6599",
+                        "HE17XN6600",
+                        "HE17XN6602",
+                        "HE17XN6604",
+                        "HE17XN6605",
+                        "HE17XN6606",
+                        "HE17XN6608",
+                        "HE17XN6611",
+                        "HE17XN6614",
+                        "HE17XN6616",
+                        "HE17XN6617",
+                        "HE17XN6618",
+                        "HE17XN6620",
+                        "HE17XN6632",
+                        "HE17XN6633",
+                        "HE17XN6634",
+                        "HE17XN6635",
+                        "HE17XN6639",
+                        "HE17XN6641",
+                        "HE17XN6643",
+                        "HE17XN6648",
+                        "HE17XN6649",
+                        "HE17XN6650",
+                        "HE17XN6652",
+                        "HE17XN6654",
+                        "HE17XN6656",
+                        "HE17XN6657",
+                        "HE17XN6659",
+                        "HE17XN6661",
+                        "HE17XN6663",
+                        "HE17XN6665",
+                        "HE17XN6670",
+                        "HE17XN6674",
+                        "HE17XN6675",
+                        "HE17XN6677",
+                        "HE17XN6679",
+                        "HE17XN6682",
+                        "HE17XN6686",
+                        "HE17XN6688",
+                        "HE17XN6691",
+                        "HE17XN6692",
+                        "HE17XN6698",
+                        "HE17XN6699",
+                        "HE17XN6701",
+                        "HE17XN6708",
+                        "HE17XN6715",
+                        "HE17XN6716",
+                        "HE17XN6717",
+                        "HE17XN6719",
+                        "HE17XN6721",
+                        "HE17XN6722",
+                        "HE17XN6727",
+                        "HE17XN6729",
+                        "HE17XN6731",
+                        "HE17XN6732",
+                        "HE17XN6733",
+                        "HE17XN6735",
+                        "HE17XN6736",
+                        "HE17XN6740",
+                        "HE17XN6743",
+                        "HE17XN6744",
+                        "HE17XN6750",
+                        "HE17XN6753",
+                        "HE17XN6759",
+                        "HE17XN6760",
+                        "HE17XN6761",
+                        "HE17XN6763",
+                        "HE17XN6765",
+                        "HE17XN6775",
+                        "HE17XN6776",
+                        "HE17XN6784",
+                        "HE17XN6785",
+                        "HE17XN6788",
+                        "HE17XN6790",
+                        "HE17XN6797",
+                        "HE17XN6801",
+                        "HE17XN6802",
+                        "HE17XN6811",
+                        "HE17XN6813",
+                        "HE17XN6816",
+                        "HE17XN6817",
+                        "HE17XN6818",
+                        "HE17XN6819",
+                        "HE17XN6821",
+                        "HE17XN6822",
+                        "HE17XN6824",
+                        "HE17XN6825",
+                        "HE17XN6827",
+                        "HE17XN6829",
+                        "HE17XN6832",
+                        "HE17XN6837",
+                        "HE17XN6838",
+                        "HE17XN6839",
+                        "HE17XN6840",
+                        "HE17XN6842"
+                    ],
+        "sourceDirectory":  "Datalogger.for173"
+    },
+    {
+        "code":  "DECIBELIMETRO-REV",
+        "name":  "Decibelímetro - Rev",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "22031213901A",
+                        "DECIBELIMETRO",
+                        "DECIBELÍMETRO",
+                        "DECIBELIMETRO - REV",
+                        "DECIBELÍMETRO - REV",
+                        "DECIBELIMETRO- IH006195",
+                        "DECIBELITRO",
+                        "HK1914874",
+                        "HK1914898",
+                        "HK1915177",
+                        "HK1915445",
+                        "NUMERO DE SERIE",
+                        "NÚMERO DE SÉRIE",
+                        "\u0027PA3504099",
+                        "PA3531995",
+                        "PA3531997",
+                        "PA3532003",
+                        "PA3532004",
+                        "PA3532005",
+                        "PA3532010",
+                        "PA3532011",
+                        "PA3532013",
+                        "PA3532014",
+                        "PA3532015",
+                        "PA3532016",
+                        "PA3532025",
+                        "PF3657314",
+                        "PF3657387",
+                        "REV.01",
+                        "SAFE500",
+                        "SENAI WCC",
+                        "SPECIALTY ELECTRONIC MATERIALS COMERCIO DE PRODUTOS QUIMICOS",
+                        "SPECIALTY ELECTRONIC MATERIALS COMÉRCIO DE PRODUTOS QUÍMICOS"
+                    ],
+        "sourceDirectory":  "Decibelímetro - Rev"
+    },
+    {
+        "code":  "DETECTOR-DE-3-GASES",
+        "name":  "Detector de 3 gases",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR 3 GASES",
+                        "DETECTOR 4 GASES",
+                        "DETECTOR DE 3 GASES",
+                        "KA418-6004321"
+                    ],
+        "sourceDirectory":  "Detector de 3 gases"
+    },
+    {
+        "code":  "DETECTOR-DE-4-GASES",
+        "name":  "Detector de 4 gases",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "4001649D18",
+                        "AK22080800032",
+                        "AK22080800238",
+                        "AK22080800294",
+                        "AK23022000018",
+                        "AK23022000044",
+                        "AK23060500172",
+                        "AK23060500234",
+                        "AK23092500016",
+                        "AK23092500142",
+                        "AK23122500060",
+                        "AK23122500068",
+                        "AK23122500117",
+                        "AK23122500166",
+                        "AK24071800109",
+                        "AK24121700038",
+                        "AK24121700049",
+                        "AK24121700065",
+                        "AK24121700132",
+                        "AK24121700189",
+                        "AK25022500",
+                        "AK25022500002",
+                        "AK25022500006",
+                        "AK25022500007",
+                        "AK25022500010",
+                        "AK25022500032",
+                        "AK25022500034",
+                        "AK25022500043",
+                        "AK25022500049",
+                        "AK25051500002",
+                        "AK25051500004",
+                        "AK25051500006",
+                        "AK25051500010",
+                        "AK25051500011",
+                        "AK25051500014",
+                        "AK25051500020",
+                        "AK25051500043",
+                        "AK25051500044",
+                        "AK25051500046",
+                        "AK25051500051",
+                        "AK25051500062",
+                        "AK25051500063",
+                        "AK25051500115",
+                        "AK25051500117",
+                        "AK25051500123",
+                        "AK25051500129",
+                        "AK25051500138",
+                        "AK25051500141",
+                        "AK25051500144",
+                        "AK25051500145",
+                        "AK25051500151",
+                        "AK25051500158",
+                        "AK25051500202",
+                        "AK25051500205",
+                        "AK25051500206",
+                        "DETECTOR 4 GASES",
+                        "DETECTOR DE 4 GASES",
+                        "KA416-1037956",
+                        "KA419-6006678",
+                        "KA419-6007116",
+                        "KA419-6009175",
+                        "KA419-6009708",
+                        "KA420-6016600",
+                        "KA420-6017717",
+                        "KA421-6019019",
+                        "KA421-6020336",
+                        "KA422-6026879",
+                        "KA422-6028041",
+                        "KA423-6041907",
+                        "KA424-6047149",
+                        "KA424-6056336",
+                        "MA217-032387",
+                        "MA219-602697",
+                        "MA219-603070",
+                        "MA219-603200",
+                        "MA219-603405",
+                        "MA221-604335",
+                        "MA221-605104",
+                        "MA221-605402",
+                        "MA221-605525",
+                        "MA221-605942",
+                        "MA221-605976",
+                        "MA221-606873",
+                        "MA221606894",
+                        "MA223-609771",
+                        "MA223-610870",
+                        "MA223-610872",
+                        "MA223-610873",
+                        "MA223-612418",
+                        "MA224-612841",
+                        "MA224-612941",
+                        "MA224-613837",
+                        "MA225-616258",
+                        "QA116-017762"
+                    ],
+        "sourceDirectory":  "Detector de 4 gases"
+    },
+    {
+        "code":  "DETECTOR-DE-6-GASES",
+        "name":  "Detector de 6 gases",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AK23060500005",
+                        "DETECTOR 6 GASES",
+                        "DETECTOR 8 GASES",
+                        "DETECTOR DE 6 GASES"
+                    ],
+        "sourceDirectory":  "Detector de 6 gases"
+    },
+    {
+        "code":  "DETECTOR-DE-8-GASES",
+        "name":  "Detector de 8 gases",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR 8 GASES",
+                        "DETECTOR DE 8 GASES"
+                    ],
+        "sourceDirectory":  "Detector de 8 gases"
+    },
+    {
+        "code":  "DETECTOR-DE-CL2",
+        "name":  "Detector de cl2",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR DE CL2"
+                    ],
+        "sourceDirectory":  "Detector de cl2"
+    },
+    {
+        "code":  "DETECTOR-DE-FOSFINA",
+        "name":  "Detector de Fosfina",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "5220BWS0A214200306",
+                        "DETECTOR 4 GASES",
+                        "DETECTOR DE FOSFINA"
+                    ],
+        "sourceDirectory":  "Detector de Fosfina"
+    },
+    {
+        "code":  "DETECTOR-DE-H2",
+        "name":  "Detector de H2",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR DE H2"
+                    ],
+        "sourceDirectory":  "Detector de H2"
+    },
+    {
+        "code":  "DETECTOR-DE-MONOGAS-CO2",
+        "name":  "Detector de monogás - CO2",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR DE CO2",
+                        "DETECTOR DE MONOGAS - CO2",
+                        "DETECTOR DE MONOGÁS - CO2"
+                    ],
+        "sourceDirectory":  "Detector de monogás - CO2"
+    },
+    {
+        "code":  "DETECTOR-DE-MONOGAS-LEL",
+        "name":  "Detector de monogás - LEL",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR 4 GASES",
+                        "DETECTOR DE CL2",
+                        "DETECTOR DE LEL",
+                        "DETECTOR DE MONOGAS - LEL",
+                        "DETECTOR DE MONOGÁS - LEL"
+                    ],
+        "sourceDirectory":  "Detector de monogás - LEL"
+    },
+    {
+        "code":  "DETECTOR-DE-NH3",
+        "name":  "Detector de NH3",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AKLA095209",
+                        "AKLA82799",
+                        "DETECTOR DE NH3",
+                        "DETECTOR DE NH3 (MONO)",
+                        "SM1221091"
+                    ],
+        "sourceDirectory":  "Detector de NH3"
+    },
+    {
+        "code":  "DETECTOR-DE-PH3",
+        "name":  "Detector de PH3",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR 1 GAS",
+                        "DETECTOR 3 GASES",
+                        "DETECTOR DE PH3"
+                    ],
+        "sourceDirectory":  "Detector de PH3"
+    },
+    {
+        "code":  "DETECTOR-DE-RADIACAO",
+        "name":  "Detector de radiação",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR DE RADIACAO",
+                        "DETECTOR DE RADIAÇÃO"
+                    ],
+        "sourceDirectory":  "Detector de radiação"
+    },
+    {
+        "code":  "DETECTOR-DE-VOC",
+        "name":  "Detector de VOC",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR DE VOC",
+                        "VOC"
+                    ],
+        "sourceDirectory":  "Detector de VOC"
+    },
+    {
+        "code":  "DETECTOR-MONO-GAS-H2S",
+        "name":  "Detector mono gás - H2S",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "5220BWS0A213700005",
+                        "DETECTOR 4 GASES",
+                        "DETECTOR MONO GAS - H2S",
+                        "DETECTOR MONO GÁS - H2S",
+                        "DETECTOR MONO-GAS",
+                        "DETECTOR MONO-GÁS",
+                        "KA420-6016600",
+                        "SN0907218",
+                        "SN0907219"
+                    ],
+        "sourceDirectory":  "Detector mono gás - H2S"
+    },
+    {
+        "code":  "DETECTOR-MONO-GAS-O2",
+        "name":  "Detector mono gás - O2",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DETECTOR MONO GAS - O2",
+                        "DETECTOR MONO GÁS - O2",
+                        "DETECTOR MONO-GAS",
+                        "DETECTOR MONO-GÁS",
+                        "SN0907218"
+                    ],
+        "sourceDirectory":  "Detector mono gás - O2"
+    },
+    {
+        "code":  "DINAMOMETRO",
+        "name":  "Dinamômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "DINAMOMETRO",
+                        "DINAMÔMETRO"
+                    ],
+        "sourceDirectory":  "Dinamômetro"
+    },
+    {
+        "code":  "DOSIMETRO-REV",
+        "name":  "Dosímetro - Rev",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "20110321501B",
+                        "22051301001B",
+                        "22121814401B",
+                        "2502030910AA",
+                        "DOSIMENTRO",
+                        "DOSIMETRO",
+                        "DOSÍMETRO",
+                        "DOSIMETRO - REV",
+                        "DOSÍMETRO - REV",
+                        "NUMERO DE SERIE",
+                        "NÚMERO DE SÉRIE",
+                        "REV.01"
+                    ],
+        "sourceDirectory":  "Dosímetro - Rev"
+    },
+    {
+        "code":  "ETILOMETRO-REV",
+        "name":  "Etilômetro - Rev",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "2B2716800002",
+                        "2B2716800034",
+                        "2C0426000001",
+                        "2C0426000088",
+                        "3A0914500003",
+                        "3A0914500027",
+                        "3A0914500032",
+                        "3A0914500047",
+                        "3A0914500049",
+                        "3A0915900010",
+                        "3A0915900017",
+                        "3A0915900022",
+                        "3A0915900037",
+                        "3A0915900046",
+                        "3A0915900049",
+                        "3A2214100007",
+                        "3A2214100030",
+                        "3A2214100082",
+                        "3A2214100090",
+                        "3A2214100092",
+                        "3C0621800032",
+                        "4B1748300010",
+                        "4B1748300023",
+                        "A101503",
+                        "A101690",
+                        "AT7200171001",
+                        "E72911800001",
+                        "E82701300038",
+                        "E91104600026",
+                        "E92727500030",
+                        "ETILOMETRO",
+                        "ETILOMETRO - REV",
+                        "ETILÔMETRO - REV",
+                        "F61503500003"
+                    ],
+        "sourceDirectory":  "Etilômetro - Rev"
+    },
+    {
+        "code":  "FONTE-DE-ALIMENTACAO",
+        "name":  "Fonte de alimentação",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "FONTE DE ALIMENTACAO",
+                        "FONTE DE ALIMENTAÇÃO",
+                        "FOR-3005"
+                    ],
+        "sourceDirectory":  "Fonte de alimentação"
+    },
+    {
+        "code":  "KIT-IMPACTADOR",
+        "name":  "Kit Impactador",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "KIT IMPACTADOR"
+                    ],
+        "sourceDirectory":  "Kit Impactador"
+    },
+    {
+        "code":  "LUXIMETRO",
+        "name":  "Luxímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "H12B-G026239",
+                        "H12B-H020095",
+                        "H12D-G197250",
+                        "H12D-G197304",
+                        "H12D-G197318",
+                        "H12D-G197320",
+                        "H12D-G197347",
+                        "LUXIMETRO",
+                        "LUXÍMETRO",
+                        "LUXIMETRO 240101983",
+                        "LUXIMETRO 240102039",
+                        "MLM1011001536J"
+                    ],
+        "sourceDirectory":  "Luxímetro"
+    },
+    {
+        "code":  "MEDIDOR-DE-CLORO",
+        "name":  "Medidor de cloro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "24100B002126",
+                        "AK40",
+                        "AKDE14193",
+                        "AKDE15337",
+                        "AKDE16942",
+                        "AKDE17971",
+                        "AKDE49554",
+                        "AKDE49587",
+                        "AKDE49778",
+                        "CLORO",
+                        "CLORO TESTER",
+                        "DR300",
+                        "MEDIDOR CLORO TESTER",
+                        "MEDIDOR DE CLORO"
+                    ],
+        "sourceDirectory":  "Medidor de cloro"
+    },
+    {
+        "code":  "MEDIDOR-DE-CO2",
+        "name":  "Medidor de CO2",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR CO2, TERMO-HIGROMETRO CO277",
+                        "MEDIDOR DE CO2"
+                    ],
+        "sourceDirectory":  "Medidor de CO2"
+    },
+    {
+        "code":  "MEDIDOR-DE-CONDUTIVIDADE",
+        "name":  "Medidor de condutividade",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AKAT20168",
+                        "CONDUTIVIDADE",
+                        "MEDIDOR DE CONDUTIVIDADE"
+                    ],
+        "sourceDirectory":  "Medidor de condutividade"
+    },
+    {
+        "code":  "MEDIDOR-DE-COR",
+        "name":  "Medidor de Cor",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AKDE18508",
+                        "AKDE21430",
+                        "AKDE39984",
+                        "AKDE39992",
+                        "AKDE51549",
+                        "AKDE51594",
+                        "MEDIDOR DE COR"
+                    ],
+        "sourceDirectory":  "Medidor de Cor"
+    },
+    {
+        "code":  "MEDIDOR-DE-ESPESSURA-DE-CAMADA",
+        "name":  "Medidor de espessura de camada",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "2110EC4301670",
+                        "MEDIDOR DE ESPESSURA DE CAMADA"
+                    ],
+        "sourceDirectory":  "Medidor de espessura de camada"
+    },
+    {
+        "code":  "MEDIDOR-DE-ESPESSURA-POR-ULTRASOM",
+        "name":  "Medidor de espessura por ultrasom",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR DE ESPESSURA POR ULTRASOM",
+                        "MEDIDOR DE ESPESSURA POR ULTRASSOM",
+                        "MEDIDOR DE ESPESSURA ULTRASSOM"
+                    ],
+        "sourceDirectory":  "Medidor de espessura por ultrasom"
+    },
+    {
+        "code":  "MEDIDOR-DE-MONOXIDO-DE-CARBONO",
+        "name":  "Medidor de monóxido de carbono",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR DE MONOXIDO DE CARBONO",
+                        "MEDIDOR DE MONÓXIDO DE CARBONO"
+                    ],
+        "sourceDirectory":  "Medidor de monóxido de carbono"
+    },
+    {
+        "code":  "MEDIDOR-DE-ORP",
+        "name":  "Medidor de ORP",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR DE ORP",
+                        "MEDIDOR ORP",
+                        "PHMETRO"
+                    ],
+        "sourceDirectory":  "Medidor de ORP"
+    },
+    {
+        "code":  "MEDIDOR-DE-OXIGENIO-DISSOLVIDO",
+        "name":  "Medidor de oxigênio dissolvido",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR DE OXIGENIO DISSOLVIDO",
+                        "MEDIDOR DE OXIGÊNIO DISSOLVIDO",
+                        "MEDIDOR OD"
+                    ],
+        "sourceDirectory":  "Medidor de oxigênio dissolvido"
+    },
+    {
+        "code":  "MEDIDOR-DE-PH",
+        "name":  "Medidor de ph",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AK90",
+                        "H15222",
+                        "MEDIDOR DE PH",
+                        "PHMETRO",
+                        "PHS-3C"
+                    ],
+        "sourceDirectory":  "Medidor de ph"
+    },
+    {
+        "code":  "MEDIDOR-DE-PH-E-CLORO",
+        "name":  "Medidor de ph e cloro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "ADM REGIONAL NO ESTADO DE MG",
+                        "AQUACOLOR",
+                        "M000015977",
+                        "M000018687",
+                        "M000018691",
+                        "M00013793",
+                        "M00014240",
+                        "M00014345",
+                        "M00014651",
+                        "M00014652",
+                        "M00014712",
+                        "M00014739",
+                        "M00014746",
+                        "M20BTA00F54",
+                        "M20BTA01018",
+                        "MEDIDOR DE PH E CLORO",
+                        "MEDIDOR MULTIPARAMETRO",
+                        "MEDIDOR PH E CLORO",
+                        "MICRO 20",
+                        "MICRO 7",
+                        "MICRO 7 PLUS",
+                        "MICRO 7+"
+                    ],
+        "sourceDirectory":  "Medidor de ph e cloro"
+    },
+    {
+        "code":  "MEDIDOR-DE-QUALIDADE-DE-AR",
+        "name":  "Medidor de qualidade de ar",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR DE QUALIDADE DE AR",
+                        "TP1757080190"
+                    ],
+        "sourceDirectory":  "Medidor de qualidade de ar"
+    },
+    {
+        "code":  "MEDIDOR-DE-STRESS-TERMICO",
+        "name":  "Medidor de stress térmico",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "9634092XLSM",
+                        "MEDIDOR DE STRESS TERMICO",
+                        "MEDIDOR DE STRESS TÉRMICO",
+                        "STRESS TERMICO",
+                        "STRESS TÉRMICO",
+                        "STRESS TERMICO 8778",
+                        "STRESS TÉRMICO 8778"
+                    ],
+        "sourceDirectory":  "Medidor de stress térmico"
+    },
+    {
+        "code":  "MEDIDOR-MULTIPARAMETRO",
+        "name":  "Medidor multiparâmetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "COND-TDS-TEMP",
+                        "FOR-3508",
+                        "MEDIDOR MULTIPARAMETRO",
+                        "MEDIDOR MULTIPARÂMETRO",
+                        "PH-ORP-COND-TDS-TEMP",
+                        "PH-ORP-COND-TDS-TEMP -20223617",
+                        "PH-ORP-COND-TDS-TEMP -20243381",
+                        "PH-ORP-COND-TDS-TEMP -20243404",
+                        "PH-ORP-COND-TDS-TEMP -20243415",
+                        "PH-ORP-COND-TDS-TEMP -20243420",
+                        "PH-ORP-COND-TDS-TEMP -20243423",
+                        "PH-ORP-COND-TDS-TEMP -20243452",
+                        "PH-ORP-COND-TDS-TEMP -20253899",
+                        "PH-ORP-COND-TDS-TEMP -20257717.",
+                        "PH-ORP-COND-TDS-TEMP -20257718",
+                        "PH-ORP-COND-TDS-TEMP -20257719",
+                        "PH-ORP-COND-TDS-TEMP -20257720",
+                        "PH-ORP-COND-TDS-TEMP -20257721",
+                        "PH-ORP-COND-TDS-TEMP -20257722",
+                        "PH-ORP-COND-TDS-TEMP -20257723",
+                        "PH-ORP-COND-TDS-TEMP -20257724",
+                        "PH-ORP-COND-TDS-TEMP -20257725",
+                        "PH-ORP-COND-TDS-TEMP -20257726"
+                    ],
+        "sourceDirectory":  "Medidor multiparâmetro"
+    },
+    {
+        "code":  "MEDIDOR-MULTIPARAMETRO-PH-COND-OD-TEMP",
+        "name":  "Medidor Multiparâmetro (ph,Cond,OD,Temp)",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR MULTIPARAMETRO",
+                        "MEDIDOR MULTIPARÂMETRO",
+                        "MEDIDOR MULTIPARAMETRO (PH,COND,OD,TEMP)",
+                        "MEDIDOR MULTIPARÂMETRO (PH,COND,OD,TEMP)",
+                        "MEDIDOR OD"
+                    ],
+        "sourceDirectory":  "Medidor Multiparâmetro (ph,Cond,OD,Temp)"
+    },
+    {
+        "code":  "MULTIMETRO",
+        "name":  "Multímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "21N23802946",
+                        "MULTIMETRO",
+                        "MULTÍMETRO",
+                        "MULTIMETRO DIGITAL",
+                        "MULTÍMETRO DIGITAL",
+                        "MULTIMETRO DIGITAL AUTOMOTIVO- 4788250",
+                        "MULTÍMETRO DIGITAL AUTOMOTIVO- 4788250",
+                        "MULTIMETRO DIGITAL AUTOMOTIVO- 4788251",
+                        "MULTÍMETRO DIGITAL AUTOMOTIVO- 4788251",
+                        "MULTIMETRO DIGITAL AUTOMOTIVO- 4865797",
+                        "MULTÍMETRO DIGITAL AUTOMOTIVO- 4865797",
+                        "MULTIMETRO DIGITAL AUTOMOTIVO- 4865798",
+                        "MULTÍMETRO DIGITAL AUTOMOTIVO- 4865798"
+                    ],
+        "sourceDirectory":  "Multímetro"
+    },
+    {
+        "code":  "OUTROS",
+        "name":  "Outros",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "FOR-1200",
+                        "OUTROS"
+                    ],
+        "sourceDirectory":  "Outros"
+    },
+    {
+        "code":  "PAQUIMETRO",
+        "name":  "Paquímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "2IQ",
+                        "7VS",
+                        "8ZF",
+                        "AKAT21094",
+                        "PAQUIMETRO",
+                        "PAQUÍMETRO"
+                    ],
+        "sourceDirectory":  "Paquímetro"
+    },
+    {
+        "code":  "REFRATOMETRO-ARLA-32",
+        "name":  "Refratômetro - Arla 32",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "AGUARDANDO CHEGAR SOLUCAO DE UREIA.",
+                        "AGUARDANDO CHEGAR SOLUÇÃO DE UREIA.",
+                        "REFRATOMETRO",
+                        "REFRATÔMETRO",
+                        "REFRATOMETRO - ARLA 32",
+                        "REFRATÔMETRO - ARLA 32"
+                    ],
+        "sourceDirectory":  "Refratômetro - Arla 32"
+    },
+    {
+        "code":  "REFRATOMETRO-BRIX",
+        "name":  "Refratômetro - Brix",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "REFRATOMETRO",
+                        "REFRATÔMETRO",
+                        "REFRATOMETRO - BRIX",
+                        "REFRATÔMETRO - BRIX"
+                    ],
+        "sourceDirectory":  "Refratômetro - Brix"
+    },
+    {
+        "code":  "SONOMETRO",
+        "name":  "Sonômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "SONOMETRO",
+                        "SONÔMETRO",
+                        "SONOMETRO DIGITAL",
+                        "SONÔMETRO DIGITAL"
+                    ],
+        "sourceDirectory":  "Sonômetro"
+    },
+    {
+        "code":  "TACOMETRO",
+        "name":  "Tacômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "FOR-2234",
+                        "FOR-2235",
+                        "FOR-6236",
+                        "S332530",
+                        "S332567",
+                        "S332571",
+                        "S332578",
+                        "S333241",
+                        "S333306",
+                        "S333311",
+                        "S333313",
+                        "TACOMETRO",
+                        "TACÔMETRO",
+                        "TACOMETRO DIGITAL"
+                    ],
+        "sourceDirectory":  "Tacômetro"
+    },
+    {
+        "code":  "TERMO-HIGRO-ANEMOMETRO-LUXIMETRO",
+        "name":  "Termo Higro Anemometro Luxímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "LM8000A",
+                        "TERMO HIGRO ANEMOMETRO LUXIMETRO",
+                        "TERMO HIGRO ANEMOMETRO LUXÍMETRO"
+                    ],
+        "sourceDirectory":  "Termo Higro Anemometro Luxímetro"
+    },
+    {
+        "code":  "TERMO-HIGRO-ANEMOMETRO",
+        "name":  "Termo-Higro-Anemômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "TERMO-HIGRO-ANEMOMETRO",
+                        "TERMO-HIGRO-ANEMÔMETRO",
+                        "TERMO-HIGROMETRO-ANENOMETRO"
+                    ],
+        "sourceDirectory":  "Termo-Higro-Anemômetro"
+    },
+    {
+        "code":  "TERMO-HIGROMETRO-1-TEMPERATURA",
+        "name":  "Termo-Higrômetro 1- Temperatura",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "\u0027EFG243102601",
+                        "EFG243102617",
+                        "EFG243102630",
+                        "EFT259106043",
+                        "EFT259106044",
+                        "EFT259106047",
+                        "EFT259106048",
+                        "EFT259106050",
+                        "EFT259106051",
+                        "EFT259106054",
+                        "EFT259106055",
+                        "EFT259106077",
+                        "EFT259106088",
+                        "EFT259106090",
+                        "EFT259106092",
+                        "EFT259106099",
+                        "EFT259106102",
+                        "EFT259106104",
+                        "EFT259106108",
+                        "EFT259106109",
+                        "EFT259106110",
+                        "HK1915094",
+                        "HK1915720",
+                        "TERMO HIGROMETRO SAFE 300",
+                        "TERMO-HIGROMETRO 1- TEMPERATURA",
+                        "TERMO-HIGRÔMETRO 1- TEMPERATURA",
+                        "TERMOHYGROMETRO",
+                        "TERMOHYGROMETRO -EFT259106049",
+                        "TERMOHYGROMETRO -EFT259106067",
+                        "TERMOHYGROMETRO -EFT259106091",
+                        "TERMOHYGROMETRO -EFT259106100",
+                        "TERMOHYGROMETRO -EFT259106101",
+                        "TERMOHYGROMETRO -EFT259106106",
+                        "TERMOHYGROMETRO -EFT259106107"
+                    ],
+        "sourceDirectory":  "Termo-Higrômetro 1- Temperatura"
+    },
+    {
+        "code":  "TERMO-HIGROMETRO-2-TEMPERATURAS",
+        "name":  "Termo-Higrômetro 2 - Temperaturas",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "PROXIMO",
+                        "PRÓXIMO",
+                        "RCW-800W",
+                        "TERMO-HIGROMETRO 2 - TEMPERATURAS",
+                        "TERMO-HIGRÔMETRO 2 - TEMPERATURAS",
+                        "TERMOHYGROMETRO",
+                        "TERMOHYGROMETRO -20242746",
+                        "TERMOHYGROMETRO -20256580",
+                        "TERMOHYGROMETRO -20256683",
+                        "TERMOHYGROMETRO -20256685"
+                    ],
+        "sourceDirectory":  "Termo-Higrômetro 2 - Temperaturas"
+    },
+    {
+        "code":  "TERMO-HIGROMETRO-LUXIMETRO-DECIBELIMETRO",
+        "name":  "Termo-Higrometro-Luximetro-Decibelimetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "20241116031.XLMS",
+                        "21N132N0229",
+                        "HTM-401",
+                        "TERMO-HIGROMETRO-LUXIMETRO-DECIBELIMETRO",
+                        "THDL-400"
+                    ],
+        "sourceDirectory":  "Termo-Higrometro-Luximetro-Decibelimetro"
+    },
+    {
+        "code":  "TERMOMETRO-DE-GLOBO",
+        "name":  "Termômetro de Globo",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "22090606804A",
+                        "24041308704B",
+                        "IBU0000000926",
+                        "KL7010012",
+                        "TERMOMETRO DE GLOBO",
+                        "TERMÔMETRO DE GLOBO"
+                    ],
+        "sourceDirectory":  "Termômetro de Globo"
+    },
+    {
+        "code":  "TERMOMETRO-DIGITAL",
+        "name":  "Termômetro digital",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "REV",
+                        "TERMOMETRO DIGITAL",
+                        "TERMÔMETRO DIGITAL",
+                        "TERMOMETRO DIGITAL FOR-200"
+                    ],
+        "sourceDirectory":  "Termômetro digital"
+    },
+    {
+        "code":  "TERMOMETRO-INFRAVERMELHO",
+        "name":  "Termômetro infravermelho",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "E24K0002782",
+                        "TERMOMETRO INFRAVERMELHO",
+                        "TERMÔMETRO INFRAVERMELHO",
+                        "TERMOMETRO INFRAVERMELHO -2378239",
+                        "TERMOMETRO INFRAVERMELHO -2378291",
+                        "TERMOMETRO INFRAVERMELHO -2378550",
+                        "TERMOMETRO INFRAVERMELHO -2378613",
+                        "TERMOMETRO INFRAVERMELHO -2378829",
+                        "TERMOMETRO INFRAVERMELHO -2379011",
+                        "TERMOMETRO INFRAVERMELHO -2379207",
+                        "TERMOMETRO INFRAVERMELHO -2379302",
+                        "TERMOMETRO INFRAVERMELHO -2778577",
+                        "TERMOMETRO INFRAVERMELHO FOR-550"
+                    ],
+        "sourceDirectory":  "Termômetro infravermelho"
+    },
+    {
+        "code":  "TERMOMETRO-TIPO-ESPETO",
+        "name":  "Termômetro tipo espeto",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "023L02000064",
+                        "023L02000219",
+                        "023L02001160",
+                        "AK05",
+                        "AK230204750",
+                        "AK260106292",
+                        "AK260106299",
+                        "DT23R0222",
+                        "DT26R0280",
+                        "DT26R0300",
+                        "DT26R0329",
+                        "DT26R0367",
+                        "DT26R0369",
+                        "DT26R0475",
+                        "DT26R0499",
+                        "FOR-650",
+                        "TERMOMETRO DE ESPETO",
+                        "TERMOMETRO ESPETO",
+                        "TERMOMETRO TIPO ESPETO",
+                        "TERMÔMETRO TIPO ESPETO"
+                    ],
+        "sourceDirectory":  "Termômetro tipo espeto"
+    },
+    {
+        "code":  "TERROMETRO",
+        "name":  "Terrômetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "TERROMETRO",
+                        "TERRÔMETRO"
+                    ],
+        "sourceDirectory":  "Terrômetro"
+    },
+    {
+        "code":  "TORQUIMETRO",
+        "name":  "Torquímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "TORQUIMETRO",
+                        "TORQUÍMETRO",
+                        "TORQUIMETRO DE ESTALO",
+                        "TORQUÍMETRO DE ESTALO"
+                    ],
+        "sourceDirectory":  "Torquímetro"
+    },
+    {
+        "code":  "TRENA-A-LASER",
+        "name":  "Trena a Laser",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "21N26101505",
+                        "21N26101536",
+                        "TRENA A LASER",
+                        "TRENA ELETRONICA FOR-110",
+                        "TRENA ELETRÔNICA FOR-110"
+                    ],
+        "sourceDirectory":  "Trena a Laser"
+    },
+    {
+        "code":  "TURBIDIMETRO",
+        "name":  "Turbidímetro",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "MEDIDOR TURBIDEZ",
+                        "TURBIDIMETRO",
+                        "TURBIDÍMETRO"
+                    ],
+        "sourceDirectory":  "Turbidímetro"
+    },
+    {
+        "code":  "VIBRATE",
+        "name":  "Vibrate",
+        "manufacturer":  "Formis",
+        "aliases":  [
+                        "24050209407A",
+                        "AXPRO",
+                        "VIB00006",
+                        "VIBRATE"
+                    ],
+        "sourceDirectory":  "Vibrate"
+    }
+]
