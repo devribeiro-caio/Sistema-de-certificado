@@ -193,7 +193,8 @@ async function blingGet(url, params, action) {
 async function resolveServiceOrder(number) {
   const normalizedNumber = normalizeOrderNumber(number);
   const cached = await ServiceOrder.findOne({ number: normalizedNumber }).populate('customer');
-  if (cached) return cached;
+  const cachedCode = String(cached?.equipment?.modelCode || '').trim();
+  if (cached && cachedCode && !/^\d+$/.test(cachedCode)) return cached;
 
   const baseUrl = (process.env.BLING_BASE_URL || 'https://api.bling.com.br/Api/v3').replace(/\/+$/, '');
   const listPayload = await blingGet(
