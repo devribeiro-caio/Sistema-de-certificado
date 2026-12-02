@@ -26,9 +26,12 @@ function writeSignatureBlock(document) {
   document.strokeColor('#B8CBD8');
   document.moveTo(55, y).lineTo(245, y).stroke();
   document.moveTo(350, y).lineTo(540, y).stroke();
-  document.fillColor(FORMIS_TEXT).fontSize(8)
-    .text('Responsavel tecnico', 55, y + 7, { width: 190, align: 'center' })
-    .text('Revisao tecnica', 350, y + 7, { width: 190, align: 'center' });
+  document.fillColor(FORMIS_TEXT).fontSize(10)
+    .text('Leandro', 55, y + 7, { width: 190, align: 'center' })
+    .text('Sabrine', 350, y + 7, { width: 190, align: 'center' });
+  document.fillColor(FORMIS_MUTED).fontSize(8)
+    .text('Tecnico executante | assinatura', 55, y + 22, { width: 190, align: 'center' })
+    .text('Responsavel tecnica | assinatura', 350, y + 22, { width: 190, align: 'center' });
 }
 
 function streamCertificatePdf(certificate, res) {
