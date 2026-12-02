@@ -1,0 +1,52 @@
+const field = (key, label, unit = '', required = false) => ({ key, label, unit, required });
+
+const commonFields = [
+  field('calibrationDate', 'Data da calibração'),
+  field('temperature', 'Temperatura ambiente', '°C'),
+  field('humidity', 'Umidade relativa', '%UR'),
+  field('referenceStandard', 'Padrão de referência'),
+  field('traceability', 'Rastreabilidade'),
+  field('physicalCondition', 'Condição física do instrumento'),
+  field('observations', 'Observações técnicas')
+];
+
+const resultFields = [
+  field('conventionalValue', 'Valor convencional'),
+  field('indicatedValue', 'Valor indicado'),
+  field('error', 'Erro'),
+  field('uncertainty', 'Incerteza de medição')
+];
+
+const gasFields = (gas, unit) => [
+  field(`${gas}ConventionalValue`, `Valor convencional - ${gas.toUpperCase()}`, unit),
+  field(`${gas}IndicatedValue`, `Valor indicado - ${gas.toUpperCase()}`, unit),
+  field(`${gas}Error`, `Erro - ${gas.toUpperCase()}`, unit),
+  field(`${gas}Uncertainty`, `Incerteza - ${gas.toUpperCase()}`, unit)
+];
+
+function detectorGasFields(name) {
+  const normalized = name.toUpperCase();
+  const fields = [...commonFields, field('gasStandards', 'Padrões de gases utilizados')];
+  if (normalized.includes('3 GASES')) return fields.concat(gasFields('co', 'ppm'), gasFields('o2', '%vol'), gasFields('lel', '%LEL'));
+  if (normalized.includes('6 GASES') || normalized.includes('8 GASES')) return fields.concat(gasFields('co', 'ppm'), gasFields('o2', '%vol'), gasFields('lel', '%LEL'), gasFields('h2s', 'ppm'), field('additionalGasResults', 'Resultados dos demais gases'));
+  return fields.concat(gasFields('co', 'ppm'), gasFields('o2', '%vol'), gasFields('lel', '%LEL'), gasFields('h2s', 'ppm'));
+}
+
+function fieldsForEquipment(name) {
+  const normalized = String(name || '').toUpperCase();
+  if (normalized.includes('DETECTOR')) return detectorGasFields(name);
+  if (normalized.includes('BARÔMETRO') || normalized.includes('BAROMETRO')) return [...commonFields, ...resultFields.map((item) => ({ ...item, unit: item.key === 'uncertainty' || item.key === 'error' ? 'hPa' : 'hPa' }))];
+  if (normalized.includes('PH') || normalized.includes('ORP') || normalized.includes('CONDUTIVIDADE')) return [...commonFields, field('bufferSolutions', 'Soluções padrão utilizadas'), ...resultFields];
+  if (normalized.includes('TEMPER') || normalized.includes('HIGRO') || normalized.includes('TERMO')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields.map((item) => ({ ...item, unit: '°C' }))];
+  if (normalized.includes('LUX') || normalized.includes('FOTOMET') || normalized.includes('COR')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields];
+  if (normalized.includes('DECIB') || normalized.includes('SONOMET') || normalized.includes('RUÍDO') || normalized.includes('RUIDO')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields.map((item) => ({ ...item, unit: 'dB' }))];
+  if (normalized.includes('BOMBA') || normalized.includes('VAZÃO') || normalized.includes('VAZAO')) return [...commonFields, field('flowSetpoint', 'Vazão nominal', 'L/min'), ...resultFields.map((item) => ({ ...item, unit: 'L/min' }))];
+  if (normalized.includes('ETILÔMETRO') || normalized.includes('ETILOMETRO')) return [...commonFields, field('alcoholStandard', 'Padrão de álcool', 'mg/L'), ...resultFields.map((item) => ({ ...item, unit: 'mg/L' }))];
+  if (normalized.includes('PRESS') || normalized.includes('VACU') || normalized.includes('TORQ') || normalized.includes('DINAM')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields];
+  if (normalized.includes('MULTÍMETRO') || normalized.includes('MULTIMETRO') || normalized.includes('FONTE')) return [...commonFields, field('measurementFunction', 'Grandeza/função avaliada'), field('referencePoints', 'Pontos de referência'), ...resultFields];
+  if (normalized.includes('ESPESSURA') || normalized.includes('PAQUÍMETRO') || normalized.includes('PAQUIMETRO') || normalized.includes('TRENA')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields.map((item) => ({ ...item, unit: 'mm' }))];
+  if (normalized.includes('RADIAÇÃO') || normalized.includes('RADIACAO')) return [...commonFields, field('referenceSource', 'Fonte de referência'), ...resultFields];
+  return [...commonFields, ...resultFields];
+}
+
+module.exports = { fieldsForEquipment };
