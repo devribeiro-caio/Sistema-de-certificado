@@ -20,6 +20,11 @@ function searchKey(value) {
     .join(' ');
 }
 
+function gasCount(value) {
+  const match = searchKey(value).match(/(?:DETECTOR\s+)?(?:DE\s+)?([3468])\s+GASES?/);
+  return match ? Number(match[1]) : 0;
+}
+
 async function templateForModelCode(modelCode) {
   const values = variants(modelCode);
   if (!values.length || values.every((value) => /^\d+$/.test(value))) return null;
@@ -40,6 +45,7 @@ async function templateForOrder(equipment = {}) {
   const searchableText = searchKey(candidates.join(' '));
   if (searchableText) {
     const models = await EquipmentModel.find({ active: true }).lean();
+    const requestedGasCount = gasCount(searchableText);
     const ranked = models
       .map((model) => {
         const aliases = [model.code, ...(model.aliases || [])]
@@ -48,7 +54,10 @@ async function templateForOrder(equipment = {}) {
         const match = aliases
           .map((alias) => searchKey(alias))
           .filter((alias) => alias.length > 3 && searchableText.includes(alias));
-        return { model, score: match.length ? Math.max(...match.map((alias) => alias.length)) : 0 };
+        const modelGasCount = gasCount(`${model.code} ${model.name} ${aliases.join(' ')}`);
+        const gasBonus = requestedGasCount && modelGasCount === requestedGasCount ? 1000 : 0;
+        const exactPhraseBonus = match.some((alias) => alias.includes('GASES')) ? 300 : 0;
+        return { model, score: match.length ? gasBonus + exactPhraseBonus + Math.max(...match.map((alias) => alias.length)) : 0 };
       })
       .filter((item) => item.score > 0)
       .sort((a, b) => b.score - a.score)[0];
