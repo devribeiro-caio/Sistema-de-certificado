@@ -33,16 +33,21 @@ async function seedEquipmentCatalog() {
         ]
       }
     };
-    if (entry.code !== 'ALTIMETER') {
-      importedTemplateUpdate.$set.title = `Certificado de Calibração - ${entry.name}`;
-      importedTemplateUpdate.$set.revision = 'REV. 01';
-      importedTemplateUpdate.$set.introText = 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.';
-    }
-    await CertificateTemplate.findOneAndUpdate(
+    const importedTemplate = await CertificateTemplate.findOneAndUpdate(
       { equipmentModel: model._id },
       importedTemplateUpdate,
-      { upsert: true, setDefaultsOnInsert: true }
+      { new: true, upsert: true, setDefaultsOnInsert: true }
     );
+    if (entry.code !== 'ALTIMETER' && ['generic-imported', 'generic-xls'].includes(importedTemplate.templateKey)) {
+      await CertificateTemplate.updateOne(
+        { _id: importedTemplate._id },
+        { $set: {
+          title: `Certificado de Calibração - ${entry.name}`,
+          revision: 'REV. 01',
+          introText: 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.'
+        } }
+      );
+    }
   }
   console.log(`Catalogo de equipamentos carregado: ${equipmentCatalog.length} modelos.`);
 }
