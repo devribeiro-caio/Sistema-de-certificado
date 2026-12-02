@@ -9,6 +9,15 @@ function variants(value) {
   return [...new Set([text, withoutAccents])];
 }
 
+function searchKey(value) {
+  const stopWords = new Set(['A', 'AS', 'O', 'OS', 'DE', 'DO', 'DA', 'DOS', 'DAS', 'E', 'PARA', 'COM', 'UM', 'UMA']);
+  return variants(value)[1]
+    .replace(/[^A-Z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word && !stopWords.has(word))
+    .join(' ');
+}
+
 async function templateForModelCode(modelCode) {
   const values = variants(modelCode);
   if (!values.length || values.every((value) => /^\d+$/.test(value))) return null;
@@ -26,7 +35,7 @@ async function templateForOrder(equipment = {}) {
     if (template) return template;
   }
 
-  const searchableText = candidates.join(' ');
+  const searchableText = searchKey(candidates.join(' '));
   if (searchableText) {
     const models = await EquipmentModel.find({ active: true }).lean();
     const ranked = models
@@ -34,7 +43,9 @@ async function templateForOrder(equipment = {}) {
         const aliases = [model.code, ...(model.aliases || [])]
           .flatMap((value) => variants(value))
           .filter((value) => value.length > 2 && !/^\d+$/.test(value));
-        const match = aliases.filter((alias) => searchableText.includes(alias));
+        const match = aliases
+          .map((alias) => searchKey(alias))
+          .filter((alias) => alias.length > 3 && searchableText.includes(alias));
         return { model, score: match.length ? Math.max(...match.map((alias) => alias.length)) : 0 };
       })
       .filter((item) => item.score > 0)
