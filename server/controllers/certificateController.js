@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const Certificate = require('../models/Certificate');
 const ServiceOrder = require('../models/ServiceOrder');
-const { templateForModelCode } = require('../services/templateService');
+const { templateForOrder } = require('../services/templateService');
 const { certificateScope, normalizeOrderNumber } = require('../utils/formatters');
 const { streamCertificatePdf } = require('../utils/certificatePdf');
 
@@ -13,11 +13,11 @@ async function issueCertificate(req, res, next) {
   try {
     const order = await ServiceOrder.findOne({ number: normalizeOrderNumber(req.body.orderNumber) }).populate('customer');
     if (!order) return res.status(404).json({ error: 'OS nao encontrada.' });
-    const template = await templateForModelCode(order.equipment.modelCode);
+    const edits = req.body.orderEdits || {};
+    const template = await templateForOrder({ ...order.equipment.toObject?.(), ...order.equipment, ...edits });
     if (!template) return res.status(422).json({ error: `Nao existe certificado cadastrado para o modelo ${order.equipment.modelCode}.` });
     const missing = template.measurementFields.filter((field) => field.required && !String(req.body.measurements?.[field.key] || '').trim());
     if (missing.length) return res.status(400).json({ error: `Preencha: ${missing.map((field) => field.label).join(', ')}.` });
-    const edits = req.body.orderEdits || {};
     const equipment = {
       modelCode: String(edits.modelCode || order.equipment.modelCode).trim().toUpperCase(),
       modelName: String(edits.modelName || order.equipment.modelName || '').trim(),
