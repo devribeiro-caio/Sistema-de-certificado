@@ -11,6 +11,7 @@ const serviceOrderSchema = new mongoose.Schema({
     serialNumber: { type: String, trim: true },
     description: { type: String, trim: true }
   },
+  measurementDefaults: { type: mongoose.Schema.Types.Mixed, default: {} },
   openedAt: Date,
   source: { type: String, enum: ['BLING', 'MANUAL', 'DEMO'], default: 'MANUAL' },
   rawBling: mongoose.Schema.Types.Mixed

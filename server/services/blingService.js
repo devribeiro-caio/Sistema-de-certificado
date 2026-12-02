@@ -19,6 +19,21 @@ function asArray(value) {
   return value ? [value] : [];
 }
 
+function extractTraceability(source) {
+  const direct = firstNonEmpty(
+    source.rastreabilidade,
+    source.traceabilidade,
+    source.rastreabilidadeCalibracao,
+    source.traceabilidadeCalibracao,
+    source.padraoRastreabilidade,
+    source.padraoReferencia?.rastreabilidade
+  );
+  if (direct) return String(direct).trim();
+  const text = firstNonEmpty(source.observacoes, source.observacao, source.descricao, source.informacoesAdicionais);
+  const match = String(text).match(/(?:rastreabilidade|traceabilidade)\s*[:=-]\s*([^;\n|]+)/i);
+  return match ? match[1].trim() : '';
+}
+
 async function findBlingProduct(baseUrl, code) {
   const normalizedCode = String(code || '').trim();
   if (!normalizedCode) return null;
@@ -105,6 +120,7 @@ function mapBlingOrder(payload, requestedNumber) {
     source.descricao
   );
   const serviceOrderId = firstNonEmpty(source.id, source.idOrdemServico);
+  const traceability = extractTraceability({ ...source, ...linkedProduct });
 
   return {
     number: normalizeOrderNumber(firstNonEmpty(source.numero, source.numeroOrdem, requestedNumber)),
@@ -123,6 +139,7 @@ function mapBlingOrder(payload, requestedNumber) {
       serialNumber: String(firstNonEmpty(source.numeroSerieEquipamento, source.numeroSerie, legacyItem.numeroSerie, legacyItem.serie)),
     description: String(firstNonEmpty(source.observacoes, equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
+    measurementDefaults: traceability ? { traceability } : {},
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
   };
@@ -158,7 +175,7 @@ async function cacheMappedOrder(mapped, source = 'BLING') {
 
   return ServiceOrder.findOneAndUpdate(
     { number: mapped.number },
-    { $set: { blingId: mapped.blingId, customer: customer._id, equipment: mapped.equipment, openedAt: mapped.openedAt, rawBling: mapped.rawBling, source } },
+    { $set: { blingId: mapped.blingId, customer: customer._id, equipment: mapped.equipment, measurementDefaults: mapped.measurementDefaults || {}, openedAt: mapped.openedAt, rawBling: mapped.rawBling, source } },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   );
 }
