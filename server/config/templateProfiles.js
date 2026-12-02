@@ -49,4 +49,8 @@ function fieldsForEquipment(name) {
   return [...commonFields, ...resultFields];
 }
 
-module.exports = { fieldsForEquipment };
+function templateKeyForEquipment(name) {
+  return String(name || '').toUpperCase().includes('DETECTOR') ? 'standard-detector-gases' : 'generic-imported';
+}
+
+module.exports = { fieldsForEquipment, templateKeyForEquipment };

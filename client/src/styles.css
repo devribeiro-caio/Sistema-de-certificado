@@ -37,3 +37,4 @@ button { cursor: pointer; }
 .barometer-table thead th { background: #10252d; color: #fff; font-size: 9px; }
 .barometer-table tbody th { color: #176e80; font-size: 11px; background: #f7fbfb; }
 .barometer-table input { width: 86px; height: 34px; padding: 6px; border: 1px solid #cfdadd; border-radius: 3px; font-size: 11px; }
+.gas-table-wrap { overflow-x: auto; margin: 8px 0 22px; border: 1px solid #e0e7e8; border-radius: 5px; }.gas-table { min-width: 760px; }.gas-table th, .gas-table td { padding: 7px 6px; white-space: nowrap; }.gas-table thead th { background: #005B9A; color: #fff; font-size: 9px; }.gas-table tbody th { color: #176e80; font-size: 11px; background: #f7fbfb; }.gas-table tbody th small { display: block; color: #718087; font-size: 9px; font-weight: 400; }.gas-table input { width: 100%; min-width: 120px; height: 34px; padding: 6px; border: 1px solid #cfdadd; border-radius: 3px; font-size: 11px; }

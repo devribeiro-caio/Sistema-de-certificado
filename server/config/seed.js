@@ -5,7 +5,7 @@ const EquipmentModel = require('../models/EquipmentModel');
 const CertificateTemplate = require('../models/CertificateTemplate');
 const ServiceOrder = require('../models/ServiceOrder');
 const equipmentCatalog = require('./equipment-catalog.json');
-const { fieldsForEquipment } = require('./templateProfiles');
+const { fieldsForEquipment, templateKeyForEquipment } = require('./templateProfiles');
 
 async function seedEquipmentCatalog() {
   for (const entry of equipmentCatalog) {
@@ -23,7 +23,7 @@ async function seedEquipmentCatalog() {
       $setOnInsert: {
         title: `Certificado de Calibração - ${entry.name}`,
         revision: 'REV. 01',
-        templateKey: 'generic-imported',
+        templateKey: templateKeyForEquipment(entry.name),
         sourceDirectory: entry.sourceDirectory,
         importStatus: 'PENDING_MAPPING',
         introText: 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.',
@@ -42,7 +42,8 @@ async function seedEquipmentCatalog() {
           title: `Certificado de Calibração - ${entry.name}`,
           revision: 'REV. 01',
           introText: 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.',
-          measurementFields: fieldsForEquipment(entry.name)
+          measurementFields: fieldsForEquipment(entry.name),
+          templateKey: templateKeyForEquipment(entry.name)
         } }
       );
     }

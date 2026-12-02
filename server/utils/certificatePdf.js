@@ -21,6 +21,33 @@ function writeBarometerResults(document, certificate) {
   document.y = y + 8;
 }
 
+function writeDetectorGasResults(document, certificate) {
+  const measurements = certificate.measurements || {};
+  const fields = certificate.templateSnapshot.measurementFields || [];
+  const gasFields = new Set(['co', 'o2', 'lel', 'h2s'].flatMap((gas) => [`${gas}ConventionalValue`, `${gas}IndicatedValue`, `${gas}Error`, `${gas}Uncertainty`]));
+  const gasRows = [['CO', 'ppm', 'co'], ['O2', '%vol', 'o2'], ['LEL', '%LEL', 'lel'], ['H2S', 'ppm', 'h2s']]
+    .filter(([, , gas]) => fields.some((field) => field.key.startsWith(gas)));
+  const commonFields = fields.filter((field) => !gasFields.has(field.key) && field.key !== 'additionalGasResults');
+  document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
+  commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
+  document.moveDown(.5).fillColor('#10252d').fontSize(11).text('RESULTADOS POR GAS').moveDown(.4);
+  const columns = [['Gas', 62], ['Valor convencional', 108], ['Valor indicado', 108], ['Erro', 90], ['Incerteza', 107]];
+  const left = 50;
+  let y = document.y;
+  let x = left;
+  document.fontSize(7);
+  columns.forEach(([label, width]) => { document.rect(x, y, width, 22).fill(FORMIS_BLUE); document.fillColor('#fff').text(label, x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; });
+  y += 22;
+  gasRows.forEach(([label, unit, gas]) => {
+    const values = [`${label} (${unit})`, measurements[`${gas}ConventionalValue`] || '-', measurements[`${gas}IndicatedValue`] || '-', measurements[`${gas}Error`] || '-', measurements[`${gas}Uncertainty`] || '-'];
+    x = left;
+    columns.forEach(([, width], index) => { document.rect(x, y, width, 22).fillColor(index === 0 ? '#EAF3F8' : '#fff').fill().strokeColor('#B8CBD8').stroke(); document.fillColor(FORMIS_TEXT).fontSize(8).text(String(values[index]), x + 4, y + 7, { width: width - 8, align: index === 0 ? 'left' : 'center' }); x += width; });
+    y += 22;
+  });
+  if (measurements.additionalGasResults) { document.y = y + 7; document.fontSize(9).fillColor('#26363d').text(`Demais gases: ${measurements.additionalGasResults}`); y = document.y; }
+  document.y = y + 8;
+}
+
 function writeSignatureBlock(document) {
   const y = Math.max(document.y + 28, 660);
   document.strokeColor('#B8CBD8');
@@ -55,6 +82,8 @@ function streamCertificatePdf(certificate, res) {
     document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
     certificate.templateSnapshot.measurementFields.forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
     writeBarometerResults(document, certificate);
+  } else if (certificate.templateSnapshot.templateKey === 'standard-detector-gases') {
+    writeDetectorGasResults(document, certificate);
   } else {
     document.moveDown().fillColor('#10252d').fontSize(11).text('RESULTADOS').moveDown(.4);
     certificate.templateSnapshot.measurementFields.forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
