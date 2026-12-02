@@ -17,24 +17,30 @@ async function seedEquipmentCatalog() {
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );
 
+    const importedTemplateUpdate = {
+      $set: { active: true },
+      $setOnInsert: {
+        title: `Certificado de Calibração - ${entry.name}`,
+        revision: 'REV. 01',
+        templateKey: 'generic-imported',
+        sourceDirectory: entry.sourceDirectory,
+        importStatus: 'PENDING_MAPPING',
+        introText: 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.',
+        measurementFields: [
+          { key: 'reading', label: 'Leitura', unit: '', required: false },
+          { key: 'reference', label: 'Referencia', unit: '', required: false },
+          { key: 'uncertainty', label: 'Incerteza', unit: '', required: false }
+        ]
+      }
+    };
+    if (entry.code !== 'ALTIMETER') {
+      importedTemplateUpdate.$set.title = `Certificado de Calibração - ${entry.name}`;
+      importedTemplateUpdate.$set.revision = 'REV. 01';
+      importedTemplateUpdate.$set.introText = 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.';
+    }
     await CertificateTemplate.findOneAndUpdate(
       { equipmentModel: model._id },
-      {
-        $set: { active: true },
-        $setOnInsert: {
-          title: `Certificado - ${entry.name}`,
-          revision: 'PENDENTE',
-          templateKey: 'generic-imported',
-          sourceDirectory: entry.sourceDirectory,
-          importStatus: 'PENDING_MAPPING',
-          introText: 'Modelo importado do catalogo de certificados de 2026. O mapeamento especifico dos campos deve ser conferido antes da emissao.',
-          measurementFields: [
-            { key: 'reading', label: 'Leitura', unit: '', required: false },
-            { key: 'reference', label: 'Referencia', unit: '', required: false },
-            { key: 'uncertainty', label: 'Incerteza', unit: '', required: false }
-          ]
-        }
-      },
+      importedTemplateUpdate,
       { upsert: true, setDefaultsOnInsert: true }
     );
   }

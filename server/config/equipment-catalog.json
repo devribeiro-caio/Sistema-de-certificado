@@ -286,7 +286,6 @@
         "manufacturer":  "Formis",
         "aliases":  [
                         "DETECTOR 3 GASES",
-                        "DETECTOR 4 GASES",
                         "DETECTOR DE 3 GASES",
                         "KA418-6004321"
                     ],
@@ -401,7 +400,6 @@
         "aliases":  [
                         "AK23060500005",
                         "DETECTOR 6 GASES",
-                        "DETECTOR 8 GASES",
                         "DETECTOR DE 6 GASES"
                     ],
         "sourceDirectory":  "Detector de 6 gases"
@@ -431,7 +429,6 @@
         "manufacturer":  "Formis",
         "aliases":  [
                         "5220BWS0A214200306",
-                        "DETECTOR 4 GASES",
                         "DETECTOR DE FOSFINA"
                     ],
         "sourceDirectory":  "Detector de Fosfina"
@@ -461,7 +458,6 @@
         "name":  "Detector de monogás - LEL",
         "manufacturer":  "Formis",
         "aliases":  [
-                        "DETECTOR 4 GASES",
                         "DETECTOR DE CL2",
                         "DETECTOR DE LEL",
                         "DETECTOR DE MONOGAS - LEL",
@@ -488,7 +484,6 @@
         "manufacturer":  "Formis",
         "aliases":  [
                         "DETECTOR 1 GAS",
-                        "DETECTOR 3 GASES",
                         "DETECTOR DE PH3"
                     ],
         "sourceDirectory":  "Detector de PH3"
@@ -519,7 +514,6 @@
         "manufacturer":  "Formis",
         "aliases":  [
                         "5220BWS0A213700005",
-                        "DETECTOR 4 GASES",
                         "DETECTOR MONO GAS - H2S",
                         "DETECTOR MONO GÁS - H2S",
                         "DETECTOR MONO-GAS",

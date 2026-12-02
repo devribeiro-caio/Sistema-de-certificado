@@ -19,8 +19,8 @@ async function issueCertificate(req, res, next) {
     const missing = template.measurementFields.filter((field) => field.required && !String(req.body.measurements?.[field.key] || '').trim());
     if (missing.length) return res.status(400).json({ error: `Preencha: ${missing.map((field) => field.label).join(', ')}.` });
     const equipment = {
-      modelCode: String(edits.modelCode || order.equipment.modelCode).trim().toUpperCase(),
-      modelName: String(edits.modelName || order.equipment.modelName || '').trim(),
+      modelCode: String(edits.modelCode || template.equipmentModel?.code || order.equipment.modelCode).trim().toUpperCase(),
+      modelName: String(edits.modelName || template.equipmentModel?.name || order.equipment.modelName || '').trim(),
       manufacturer: String(edits.manufacturer || order.equipment.manufacturer || '').trim(),
       serialNumber: String(edits.serialNumber || order.equipment.serialNumber || '').trim(),
       description: String(edits.description || order.equipment.description || '').trim()

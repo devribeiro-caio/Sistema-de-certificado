@@ -1,5 +1,10 @@
 const PDFDocument = require('pdfkit');
 
+const FORMIS_BLUE = '#005B9A';
+const FORMIS_NAVY = '#123B5D';
+const FORMIS_TEXT = '#263F52';
+const FORMIS_MUTED = '#60788A';
+
 function writeBarometerResults(document, certificate) {
   const points = certificate.measurements?.points || [];
   if (!points.length) return;
@@ -16,17 +21,29 @@ function writeBarometerResults(document, certificate) {
   document.y = y + 8;
 }
 
+function writeSignatureBlock(document) {
+  const y = Math.max(document.y + 28, 660);
+  document.strokeColor('#B8CBD8');
+  document.moveTo(55, y).lineTo(245, y).stroke();
+  document.moveTo(350, y).lineTo(540, y).stroke();
+  document.fillColor(FORMIS_TEXT).fontSize(8)
+    .text('Responsavel tecnico', 55, y + 7, { width: 190, align: 'center' })
+    .text('Revisao tecnica', 350, y + 7, { width: 190, align: 'center' });
+}
+
 function streamCertificatePdf(certificate, res) {
   const document = new PDFDocument({ margin: 50, size: 'A4' });
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename=${certificate.certificateNumber}.pdf`);
   document.pipe(res);
-  document.fillColor('#10252d').fontSize(20).text('FORMIS', { continued: true }).fillColor('#e45435').text(' CERTIFICA');
-  document.moveDown(.4).fillColor('#10252d').fontSize(15).text(certificate.templateSnapshot.title);
-  document.fontSize(9).fillColor('#4b5b62').text(`Certificado: ${certificate.certificateNumber}  |  Revisao: ${certificate.templateSnapshot.revision}`);
-  document.moveDown().strokeColor('#d5dde0').moveTo(50, document.y).lineTo(545, document.y).stroke().moveDown();
-  document.fillColor('#10252d').fontSize(11).text('IDENTIFICACAO').fontSize(10).fillColor('#26363d');
-  document.text(`Cliente: ${certificate.customer.legalName}`).text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${certificate.equipment.modelName || certificate.equipment.modelCode}`).text(`Modelo: ${certificate.equipment.modelCode}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
+  document.fillColor(FORMIS_BLUE).fontSize(20).text('FORMIS CERTIFICA');
+  document.moveDown(.4).fillColor(FORMIS_NAVY).fontSize(15).text(certificate.templateSnapshot.title);
+  document.fontSize(9).fillColor(FORMIS_MUTED).text(`Certificado: ${certificate.certificateNumber}  |  Revisao: ${certificate.templateSnapshot.revision}`);
+  document.moveDown().strokeColor(FORMIS_BLUE).lineWidth(1.5).moveTo(50, document.y).lineTo(545, document.y).stroke().lineWidth(1).moveDown();
+  document.fillColor(FORMIS_NAVY).fontSize(11).text('IDENTIFICACAO').fontSize(10).fillColor(FORMIS_TEXT);
+  const equipmentLabel = certificate.equipment.description || certificate.equipment.modelName || certificate.equipment.modelCode;
+  const modelLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
+  document.text(`Cliente: ${certificate.customer.legalName}`).text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${equipmentLabel}`).text(`Modelo: ${modelLabel}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
   if (certificate.equipment.manufacturer) document.text(`Fabricante: ${certificate.equipment.manufacturer}`);
   if (certificate.equipment.description) document.text(`Descricao: ${certificate.equipment.description}`);
   document.moveDown().text(certificate.templateSnapshot.introText);
@@ -42,7 +59,9 @@ function streamCertificatePdf(certificate, res) {
   document.x = 50;
   if (certificate.notes) document.moveDown().text(`Observacoes: ${certificate.notes}`);
   document.x = 50;
-  document.moveDown(2).strokeColor('#d5dde0').moveTo(50, document.y).lineTo(260, document.y).stroke().moveDown(.25).fontSize(9).fillColor('#4b5b62').text('Laboratorio Formis Instrumentos de Medicao').text(`Emissao: ${new Intl.DateTimeFormat('pt-BR').format(certificate.issuedAt)}`).moveDown().fontSize(8).text(`Codigo de verificacao: ${certificate.publicCode}`);
+  writeSignatureBlock(document);
+  document.y = Math.min(document.page.height - 70, document.y + 58);
+  document.moveDown().strokeColor('#B8CBD8').moveTo(50, document.y).lineTo(545, document.y).stroke().moveDown(.25).fontSize(9).fillColor(FORMIS_MUTED).text('Laboratorio Formis Instrumentos de Medicao').text(`Emissao: ${new Intl.DateTimeFormat('pt-BR').format(certificate.issuedAt)}`).moveDown().fontSize(8).text(`Codigo de verificacao: ${certificate.publicCode}`);
   document.end();
 }
 
