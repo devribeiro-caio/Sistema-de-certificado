@@ -11,7 +11,9 @@ function variants(value) {
 
 function searchKey(value) {
   const stopWords = new Set(['A', 'AS', 'O', 'OS', 'DE', 'DO', 'DA', 'DOS', 'DAS', 'E', 'PARA', 'COM', 'UM', 'UMA']);
-  return variants(value)[1]
+  const valueVariants = variants(value);
+  const base = valueVariants[1] || valueVariants[0] || '';
+  return base
     .replace(/[^A-Z0-9]+/g, ' ')
     .split(/\s+/)
     .filter((word) => word && !stopWords.has(word))
