@@ -1,5 +1,6 @@
 const { cacheMappedOrder, mapBlingOrder, resolveServiceOrder } = require('../services/blingService');
 const { templateForOrder } = require('../services/templateService');
+const { measurementsFromExcel } = require('../services/excelCertificateService');
 
 async function getServiceOrder(req, res, next) {
   try {
@@ -7,7 +8,8 @@ async function getServiceOrder(req, res, next) {
     if (!order) return res.status(404).json({ error: 'OS nao encontrada no Bling nem no cache local. Confira o numero e se a ordem existe no modulo de Servicos do Bling.' });
     const template = await templateForOrder(order.equipment);
     if (!template) return res.status(422).json({ error: `Nao existe modelo de certificado ativo para ${order.equipment.modelCode}.` });
-    return res.json({ order, template, suggestedMeasurements: order.measurementDefaults || {} });
+    const excelMeasurements = measurementsFromExcel(order.number);
+    return res.json({ order, template, suggestedMeasurements: { ...(order.measurementDefaults || {}), ...excelMeasurements } });
   } catch (error) { return next(error); }
 }
 

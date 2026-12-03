@@ -1,0 +1,121 @@
+const fs = require('fs');
+const path = require('path');
+const XLSX = require('xlsx');
+
+const DEFAULT_ROOT = path.resolve(__dirname, '../../../2026');
+let indexCache = null;
+
+function clean(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
+}
+
+function orderNumberFromFile(fileName) {
+  const match = clean(fileName).match(/^(\d+)(?:-\d{2})?\s*-/);
+  return match ? match[1] : '';
+}
+
+function valuesFromRows(rows) {
+  return rows.flatMap((row) => row.map(clean));
+}
+
+function findValue(rows, pattern) {
+  for (const row of rows) {
+    for (let index = 0; index < row.length; index += 1) {
+      if (pattern.test(clean(row[index]))) {
+        const next = row.slice(index + 1).map(clean).find(Boolean);
+        if (next) return next;
+      }
+    }
+  }
+  return '';
+}
+
+function rowContaining(rows, pattern) {
+  return rows.find((row) => row.some((value) => pattern.test(clean(value)))) || [];
+}
+
+function gasResult(rows, gas) {
+  const row = rows.find((item) => new RegExp(`GÁS\\s+PADRÃO\\s+${gas}`, 'i').test(clean(item[6])));
+  if (!row) return {};
+  return {
+    conventionalValue: clean(row[10]),
+    indicatedValue: clean(row[12]),
+    error: clean(row[14]),
+    uncertainty: clean(row[16])
+  };
+}
+
+function parseWorkbook(filePath) {
+  const workbook = XLSX.readFile(filePath, { cellFormula: false, cellDates: true });
+  const reportName = workbook.SheetNames.find((name) => /relat/i.test(name)) || workbook.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(workbook.Sheets[reportName], { header: 1, defval: '', raw: false });
+  const flat = valuesFromRows(rows);
+  const measurements = {};
+  const date = findValue(rows, /data\s+de\s+calibra/i);
+  const temperature = findValue(rows, /^\(?temperatura/i);
+  const humidity = findValue(rows, /^(umidade|UR)/i);
+  if (date) measurements.calibrationDate = date;
+  if (temperature) measurements.temperature = temperature;
+  if (humidity) measurements.humidity = humidity;
+  const traceabilityStart = rows.findIndex((row) => row.some((value) => /^rastreabilidade$/i.test(clean(value))));
+  if (traceabilityStart >= 0) measurements.traceability = rows.slice(traceabilityStart + 1, traceabilityStart + 10).map((row) => clean(row.find(Boolean))).filter(Boolean).join(' | ');
+  if (flat.some((value) => /gás\s+padrão\s+(co|o2|lel|h2s)/i.test(value))) {
+    const gasRows = rows.filter((row) => /gás\s+padrão/i.test(clean(row[6])));
+    measurements.gasStandards = gasRows.map((row) => clean(row[6])).join(' | ');
+    for (const gas of ['CO', 'O2', 'LEL', 'H2S']) {
+      const result = gasResult(rows, gas);
+      const key = gas.toLowerCase();
+      if (Object.keys(result).length) {
+        measurements[`${key}ConventionalValue`] = result.conventionalValue;
+        measurements[`${key}IndicatedValue`] = result.indicatedValue;
+        measurements[`${key}Error`] = result.error;
+        measurements[`${key}Uncertainty`] = result.uncertainty;
+      }
+    }
+    const knownGases = new Set(['CO', 'O2', 'LEL', 'H2S']);
+    const additional = gasRows.filter((row) => {
+      const match = clean(row[6]).match(/gás\s+padrão\s+(.+)/i);
+      return match && !knownGases.has(match[1].trim().toUpperCase());
+    }).map((row) => `${clean(row[6])}: VC=${clean(row[10])}; VM=${clean(row[12])}; Erro=${clean(row[14])}; Incerteza=${clean(row[16])}`);
+    if (additional.length) measurements.additionalGasResults = additional.join(' | ');
+  }
+  const referenceStandard = findValue(rows, /padr[aã]o\s+(?:de\s+)?refer[eê]ncia/i);
+  if (referenceStandard) measurements.referenceStandard = referenceStandard;
+  const referenceCertificate = findValue(rows, /certificado\s+(?:do\s+)?padr[aã]o|certificado\s+de\s+refer[eê]ncia/i);
+  if (referenceCertificate) measurements.referenceCertificate = referenceCertificate;
+  const notes = rowContaining(rows, /^observa/i).map(clean).filter(Boolean).join(' ');
+  if (notes) measurements.observations = notes;
+  return measurements;
+}
+
+function buildIndex(root) {
+  const index = new Map();
+  if (!fs.existsSync(root)) return index;
+  const visit = (directory) => {
+    for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, item.name);
+      if (item.isDirectory()) visit(fullPath);
+      else if (/\.(xls|xlsx|xlsm)$/i.test(item.name)) {
+        const order = orderNumberFromFile(item.name);
+        if (order && !index.has(order)) index.set(order, fullPath);
+      }
+    }
+  };
+  visit(root);
+  return index;
+}
+
+function getIndex() {
+  const root = process.env.CERTIFICATES_2026_DIR || DEFAULT_ROOT;
+  if (!indexCache || indexCache.root !== root) indexCache = { root, files: buildIndex(root) };
+  return indexCache;
+}
+
+function measurementsFromExcel(orderNumber) {
+  const order = String(orderNumber || '').replace(/\D/g, '');
+  const filePath = getIndex().files.get(order);
+  if (!filePath) return {};
+  try { return parseWorkbook(filePath); } catch (error) { console.error(`Falha ao ler planilha da OS ${order}:`, error.message); return {}; }
+}
+
+module.exports = { measurementsFromExcel };
