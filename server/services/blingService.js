@@ -19,8 +19,8 @@ function asArray(value) {
   return value ? [value] : [];
 }
 
-function extractTraceability(source) {
-  const direct = firstNonEmpty(
+function extractBlingMeasurementDefaults(source) {
+  const traceability = firstNonEmpty(
     source.rastreabilidade,
     source.traceabilidade,
     source.rastreabilidadeCalibracao,
@@ -28,10 +28,15 @@ function extractTraceability(source) {
     source.padraoRastreabilidade,
     source.padraoReferencia?.rastreabilidade
   );
-  if (direct) return String(direct).trim();
+  const referenceStandard = firstNonEmpty(source.padraoReferencia, source.padrao, source.standard, source.referenceStandard);
+  const referenceCertificate = firstNonEmpty(source.certificadoPadrao, source.certificadoDoPadrao, source.certificadoReferencia, source.referenceCertificate);
   const text = firstNonEmpty(source.observacoes, source.observacao, source.descricao, source.informacoesAdicionais);
-  const match = String(text).match(/(?:rastreabilidade|traceabilidade)\s*[:=-]\s*([^;\n|]+)/i);
-  return match ? match[1].trim() : '';
+  const read = (pattern) => { const match = String(text).match(pattern); return match ? match[1].trim() : ''; };
+  return {
+    traceability: String(traceability || read(/(?:rastreabilidade|traceabilidade)\s*[:=-]\s*([^;\n|]+)/i)).trim(),
+    referenceStandard: String(referenceStandard || read(/(?:padr[aã]o\s+de\s+refer[eê]ncia|padr[aã]o)\s*[:=-]\s*([^;\n|]+)/i)).trim(),
+    referenceCertificate: String(referenceCertificate || read(/(?:certificado\s+(?:do\s+)?padr[aã]o|certificado\s+de\s+refer[eê]ncia)\s*[:=-]\s*([^;\n|]+)/i)).trim()
+  };
 }
 
 async function findBlingProduct(baseUrl, code) {
@@ -120,7 +125,7 @@ function mapBlingOrder(payload, requestedNumber) {
     source.descricao
   );
   const serviceOrderId = firstNonEmpty(source.id, source.idOrdemServico);
-  const traceability = extractTraceability({ ...source, ...linkedProduct });
+  const measurementDefaults = extractBlingMeasurementDefaults({ ...source, ...linkedProduct });
 
   return {
     number: normalizeOrderNumber(firstNonEmpty(source.numero, source.numeroOrdem, requestedNumber)),
@@ -139,7 +144,7 @@ function mapBlingOrder(payload, requestedNumber) {
       serialNumber: String(firstNonEmpty(source.numeroSerieEquipamento, source.numeroSerie, legacyItem.numeroSerie, legacyItem.serie)),
     description: String(firstNonEmpty(source.observacoes, equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
-    measurementDefaults: traceability ? { traceability } : {},
+    measurementDefaults,
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
   };

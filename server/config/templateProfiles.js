@@ -5,6 +5,7 @@ const commonFields = [
   field('temperature', 'Temperatura ambiente', '°C'),
   field('humidity', 'Umidade relativa', '%UR'),
   field('referenceStandard', 'Padrão de referência'),
+  field('referenceCertificate', 'Certificado do padrão utilizado'),
   field('traceability', 'Rastreabilidade'),
   field('physicalCondition', 'Condição física do instrumento'),
   field('observations', 'Observações técnicas')

@@ -34,7 +34,7 @@ async function seedEquipmentCatalog() {
       importedTemplateUpdate,
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );
-    if (entry.code !== 'ALTIMETER' && ['generic-imported', 'generic-xls'].includes(importedTemplate.templateKey)) {
+    if (entry.code !== 'ALTIMETER') {
       await CertificateTemplate.updateOne(
         { _id: importedTemplate._id },
         { $set: {
