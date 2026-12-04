@@ -9,6 +9,18 @@ async function listCertificates(req, res, next) {
   try { return res.json(await Certificate.find(certificateScope(req.user)).sort({ issuedAt: -1 }).populate('customer serviceOrder')); } catch (error) { return next(error); }
 }
 
+async function deleteCertificate(req, res, next) {
+  try {
+    const certificate = await Certificate.findById(req.params.id);
+    if (!certificate) return res.status(404).json({ error: 'Certificado nao encontrado.' });
+    const serviceOrderId = certificate.serviceOrder;
+    await Certificate.deleteOne({ _id: certificate._id });
+    const remaining = await Certificate.countDocuments({ serviceOrder: serviceOrderId });
+    if (!remaining) await ServiceOrder.deleteOne({ _id: serviceOrderId });
+    return res.json({ message: 'Certificado excluido. A OS local foi removida quando nao havia outro certificado vinculado.' });
+  } catch (error) { return next(error); }
+}
+
 async function issueCertificate(req, res, next) {
   try {
     const order = await ServiceOrder.findOne({ number: normalizeOrderNumber(req.body.orderNumber) }).populate('customer');
@@ -65,4 +77,4 @@ async function downloadCertificatePdf(req, res, next) {
   } catch (error) { return next(error); }
 }
 
-module.exports = { downloadCertificatePdf, getCertificate, issueCertificate, listCertificates };
+module.exports = { deleteCertificate, downloadCertificatePdf, getCertificate, issueCertificate, listCertificates };

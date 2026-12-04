@@ -28,6 +28,7 @@ router.delete('/service-orders/:number', requireAuth, requireAdmin, serviceOrder
 
 router.get('/certificates', requireAuth, certificates.listCertificates);
 router.post('/certificates', requireAuth, requireAdmin, certificates.issueCertificate);
+router.delete('/certificates/:id', requireAuth, requireAdmin, certificates.deleteCertificate);
 router.get('/certificates/:id/pdf', requireAuth, certificates.downloadCertificatePdf);
 router.get('/certificates/:id', requireAuth, certificates.getCertificate);
 
