@@ -12,7 +12,7 @@ async function seedEquipmentCatalog() {
     const model = await EquipmentModel.findOneAndUpdate(
       { code: entry.code },
       {
-        $set: { name: entry.name, manufacturer: entry.manufacturer || 'Formis', aliases: entry.aliases || [] }
+        $set: { name: entry.name, manufacturer: entry.manufacturer || 'Formis', sourceDirectory: entry.sourceDirectory || entry.name, aliases: entry.aliases || [] }
       },
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );

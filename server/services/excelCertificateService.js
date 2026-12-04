@@ -10,7 +10,7 @@ function clean(value) {
 }
 
 function orderNumberFromFile(fileName) {
-  const match = clean(fileName).match(/^(\d+)(?:-\d{2})?\s*-/);
+  const match = clean(fileName).match(/^(?:OS[\s_-]*)?(\d+)(?:-\d{2})?(?=\s*[-_ ]|\.|$)/i);
   return match ? match[1] : '';
 }
 
@@ -128,11 +128,12 @@ function measurementsFromExcel(orderNumber) {
   try { return parseWorkbook(filePath); } catch (error) { console.error(`Falha ao ler planilha da OS ${order}:`, error.message); return {}; }
 }
 
-function measurementsFromBaseModel(equipmentName) {
+function measurementsFromBaseModel(equipmentName, sourceDirectory) {
   const root = getIndex().root;
-  if (!equipmentName || !fs.existsSync(root)) return {};
-  const normalized = clean(equipmentName).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
-  const directory = fs.readdirSync(root, { withFileTypes: true }).find((item) => item.isDirectory() && clean(item.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase() === normalized);
+  if ((!equipmentName && !sourceDirectory) || !fs.existsSync(root)) return {};
+  const normalizeDirectory = (value) => clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toUpperCase();
+  const requested = [sourceDirectory, equipmentName].filter(Boolean).map(normalizeDirectory);
+  const directory = fs.readdirSync(root, { withFileTypes: true }).find((item) => item.isDirectory() && requested.includes(normalizeDirectory(item.name)));
   if (!directory) return {};
   const folder = path.join(root, directory.name);
   const file = fs.readdirSync(folder).find((name) => /\.(xls|xlsx|xlsm)$/i.test(name) && !/^\d+(-\d{2})?\s*-/.test(name));
