@@ -61,6 +61,18 @@ function templateKeyForEquipment(name) {
 }
 
 function measurementConfigForEquipment(name) {
+  if (String(name || '').toUpperCase().includes('DETECTOR') && String(name || '').toUpperCase().includes('4 GASES')) {
+    return { defaultMeasurements: {
+      temperature: '(23 ±5)ºC',
+      humidity: '<80%UR',
+      traceability: '- Gás Padrão CO - com validade até AGO/2028 - Lote 2611003 - Cilindro 826611 - Formis | - Gás Padrão O2 - com validade até AGO/2028 - Lote 2611003 - Cilindro 826611 - Formis | - Gás Padrão LEL - com validade até AGO/2028 - Lote 2611003 - Cilindro 826611 - Formis | - Gás Padrão H2S - com validade até AGO/2028 - Lote 2611003 - Cilindro 826611 - Formis',
+      gasStandards: 'Gás Padrão CO | Gás Padrão O2 | Gás Padrão LEL | Gás Padrão H2S',
+      coConventionalValue: '100 ppm', coIndicatedValue: '100 ppm', coError: '0 ppm', coUncertainty: '5%', coCoverageFactor: '2.00', coEffectiveDegrees: '>100',
+      o2ConventionalValue: '18%', o2IndicatedValue: '18%', o2Error: '0%', o2Uncertainty: '5%', o2CoverageFactor: '2.00', o2EffectiveDegrees: '>100',
+      lelConventionalValue: '50%', lelIndicatedValue: '50.0%', lelError: '0.0%', lelUncertainty: '5%', lelCoverageFactor: '2.00', lelEffectiveDegrees: '>100',
+      h2sConventionalValue: '25 ppm', h2sIndicatedValue: '25 ppm', h2sError: '0 ppm', h2sUncertainty: '5%', h2sCoverageFactor: '2.00', h2sEffectiveDegrees: '>100'
+    } };
+  }
   return templateKeyForEquipment(name) === 'anemometer-base'
     ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty', 'effectiveDegrees'], defaultMeasurements: { temperature: '(23 ±5)ºC', humidity: '<80%UR', traceability: 'Intensidade do Vento - Certificado de Calibração Nº S087661/2023 da K&L - Válido até 11/2027' }, defaultPoints: [
       { reference: '1,0', reading: '1,3', error: '0,3', uncertainty: '3,1', effectiveDegrees: '>100' },
