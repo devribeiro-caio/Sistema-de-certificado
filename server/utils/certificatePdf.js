@@ -61,6 +61,22 @@ function writeSignatureBlock(document) {
     .text('Responsavel tecnica | assinatura', 350, y + 22, { width: 190, align: 'center' });
 }
 
+function writeAnemometerResults(document, certificate) {
+  const measurements = certificate.measurements || {};
+  const fields = certificate.templateSnapshot.measurementFields || [];
+  const commonFields = fields.filter((field) => !['referencePoints', 'conventionalValue', 'indicatedValue', 'error', 'uncertainty'].includes(field.key));
+  document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
+  commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
+  document.moveDown(.5).fillColor('#10252d').fontSize(11).text('VELOCIDADE DO VENTO').moveDown(.4);
+  const columns = [['Ponto', 52], ['VR (m/s)', 110], ['VM (m/s)', 110], ['Erro (m/s)', 110], ['Incerteza (m/s)', 113]];
+  let y = document.y;
+  let x = 50;
+  columns.forEach(([label, width]) => { document.rect(x, y, width, 22).fill(FORMIS_BLUE); document.fillColor('#fff').fontSize(8).text(label, x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; });
+  y += 22;
+  (measurements.anemometerPoints || []).forEach((point, index) => { x = 50; const values = [index + 1, point.reference || '-', point.reading || '-', point.error || '-', point.uncertainty || '-']; columns.forEach(([, width], col) => { document.rect(x, y, width, 22).fillColor(col === 0 ? '#EAF3F8' : '#fff').fill().strokeColor('#B8CBD8').stroke(); document.fillColor(FORMIS_TEXT).fontSize(8).text(String(values[col]), x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; }); y += 22; });
+  document.y = y + 8;
+}
+
 function streamCertificatePdf(certificate, res) {
   const document = new PDFDocument({ margin: 50, size: 'A4' });
   res.setHeader('Content-Type', 'application/pdf');
@@ -84,6 +100,8 @@ function streamCertificatePdf(certificate, res) {
     writeBarometerResults(document, certificate);
   } else if (certificate.templateSnapshot.templateKey === 'standard-detector-gases') {
     writeDetectorGasResults(document, certificate);
+  } else if (certificate.templateSnapshot.templateKey === 'anemometer-base') {
+    writeAnemometerResults(document, certificate);
   } else {
     document.moveDown().fillColor('#10252d').fontSize(11).text('RESULTADOS').moveDown(.4);
     certificate.templateSnapshot.measurementFields.forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));

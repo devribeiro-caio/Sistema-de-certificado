@@ -83,6 +83,12 @@ function parseWorkbook(filePath) {
   if (referenceStandard) measurements.referenceStandard = referenceStandard;
   const referenceCertificate = findValue(rows, /certificado\s+(?:do\s+)?padr[aã]o|certificado\s+de\s+refer[eê]ncia/i);
   if (referenceCertificate) measurements.referenceCertificate = referenceCertificate;
+  const windStart = rows.findIndex((row) => row.some((value) => /velocidade\s+do\s+vento/i.test(clean(value))));
+  if (windStart >= 0) {
+    measurements.anemometerPoints = rows.slice(windStart + 3).map((row) => ({
+      reference: clean(row[8]), reading: clean(row[10]), error: clean(row[12]), uncertainty: clean(row[14])
+    })).filter((point) => point.reference && /^[-+]?\d/.test(point.reference)).slice(0, 20);
+  }
   const notes = rowContaining(rows, /^observa/i).map(clean).filter(Boolean).join(' ');
   if (notes) measurements.observations = notes;
   return measurements;

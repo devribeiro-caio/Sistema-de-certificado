@@ -36,6 +36,7 @@ function detectorGasFields(name) {
 function fieldsForEquipment(name) {
   const normalized = String(name || '').toUpperCase();
   if (normalized.includes('DETECTOR')) return detectorGasFields(name);
+  if (normalized.includes('ANEM') || normalized.includes('VENTO')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields.map((item) => ({ ...item, unit: 'm/s' }))];
   if (normalized.includes('BARÔMETRO') || normalized.includes('BAROMETRO')) return [...commonFields, ...resultFields.map((item) => ({ ...item, unit: item.key === 'uncertainty' || item.key === 'error' ? 'hPa' : 'hPa' }))];
   if (normalized.includes('PH') || normalized.includes('ORP') || normalized.includes('CONDUTIVIDADE')) return [...commonFields, field('bufferSolutions', 'Soluções padrão utilizadas'), ...resultFields];
   if (normalized.includes('TEMPER') || normalized.includes('HIGRO') || normalized.includes('TERMO')) return [...commonFields, field('referencePoints', 'Pontos de referência'), ...resultFields.map((item) => ({ ...item, unit: '°C' }))];
@@ -51,7 +52,16 @@ function fieldsForEquipment(name) {
 }
 
 function templateKeyForEquipment(name) {
-  return String(name || '').toUpperCase().includes('DETECTOR') ? 'standard-detector-gases' : 'generic-imported';
+  const normalized = String(name || '').toUpperCase();
+  if (normalized.includes('DETECTOR')) return 'standard-detector-gases';
+  if (normalized.includes('ANEM') || normalized.includes('VENTO')) return 'anemometer-base';
+  return 'generic-imported';
 }
 
-module.exports = { fieldsForEquipment, templateKeyForEquipment };
+function measurementConfigForEquipment(name) {
+  return templateKeyForEquipment(name) === 'anemometer-base'
+    ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty'] }
+    : undefined;
+}
+
+module.exports = { fieldsForEquipment, templateKeyForEquipment, measurementConfigForEquipment };
