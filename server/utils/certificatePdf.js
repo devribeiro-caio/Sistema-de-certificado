@@ -68,12 +68,13 @@ function writeAnemometerResults(document, certificate) {
   document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
   commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   document.moveDown(.5).fillColor('#10252d').fontSize(11).text('VELOCIDADE DO VENTO').moveDown(.4);
-  const columns = [['Ponto', 52], ['VR (m/s)', 110], ['VM (m/s)', 110], ['Erro (m/s)', 110], ['Incerteza (m/s)', 113]];
+  const columns = [['Ponto', 43], ['VR (m/s)', 86], ['VM (m/s)', 86], ['Erro (m/s)', 78], ['IE (m/s)', 101], ['Veff', 101]];
   let y = document.y;
   let x = 50;
   columns.forEach(([label, width]) => { document.rect(x, y, width, 22).fill(FORMIS_BLUE); document.fillColor('#fff').fontSize(8).text(label, x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; });
   y += 22;
-  (measurements.anemometerPoints || []).forEach((point, index) => { x = 50; const values = [index + 1, point.reference || '-', point.reading || '-', point.error || '-', point.uncertainty || '-']; columns.forEach(([, width], col) => { document.rect(x, y, width, 22).fillColor(col === 0 ? '#EAF3F8' : '#fff').fill().strokeColor('#B8CBD8').stroke(); document.fillColor(FORMIS_TEXT).fontSize(8).text(String(values[col]), x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; }); y += 22; });
+  const points = measurements.anemometerPoints?.length ? measurements.anemometerPoints : (certificate.templateSnapshot.measurementConfig?.defaultPoints || []);
+  points.forEach((point, index) => { x = 50; const values = [index + 1, point.reference || '-', point.reading || '-', point.error || '-', point.uncertainty || '-', point.effectiveDegrees || '>100']; columns.forEach(([, width], col) => { document.rect(x, y, width, 22).fillColor(col === 0 ? '#EAF3F8' : '#fff').fill().strokeColor('#B8CBD8').stroke(); document.fillColor(FORMIS_TEXT).fontSize(8).text(String(values[col]), x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; }); y += 22; });
   document.y = y + 8;
 }
 

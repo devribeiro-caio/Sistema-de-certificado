@@ -86,7 +86,7 @@ function parseWorkbook(filePath) {
   const windStart = rows.findIndex((row) => row.some((value) => /velocidade\s+do\s+vento/i.test(clean(value))));
   if (windStart >= 0) {
     measurements.anemometerPoints = rows.slice(windStart + 3).map((row) => ({
-      reference: clean(row[8]), reading: clean(row[10]), error: clean(row[12]), uncertainty: clean(row[14])
+      reference: clean(row[8]), reading: clean(row[10]), error: clean(row[12]), uncertainty: clean(row[14]), effectiveDegrees: clean(row[17])
     })).filter((point) => point.reference && /^[-+]?\d/.test(point.reference)).slice(0, 20);
   }
   const notes = rowContaining(rows, /^observa/i).map(clean).filter(Boolean).join(' ');

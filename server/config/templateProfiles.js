@@ -60,7 +60,11 @@ function templateKeyForEquipment(name) {
 
 function measurementConfigForEquipment(name) {
   return templateKeyForEquipment(name) === 'anemometer-base'
-    ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty'] }
+    ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty', 'effectiveDegrees'], defaultPoints: [
+      { reference: '1,0', reading: '1,3', error: '0,3', uncertainty: '3,1', effectiveDegrees: '>100' },
+      { reference: '5,0', reading: '5,2', error: '0,2', uncertainty: '3,1', effectiveDegrees: '>100' },
+      { reference: '10,0', reading: '10,2', error: '0,2', uncertainty: '3,1', effectiveDegrees: '>100' }
+    ] }
     : undefined;
 }
 
