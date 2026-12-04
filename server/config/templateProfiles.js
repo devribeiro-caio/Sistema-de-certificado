@@ -60,7 +60,7 @@ function templateKeyForEquipment(name) {
 
 function measurementConfigForEquipment(name) {
   return templateKeyForEquipment(name) === 'anemometer-base'
-    ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty', 'effectiveDegrees'], defaultMeasurements: { temperature: '(23 ±5)ºC', humidity: '<80%UR' }, defaultPoints: [
+    ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty', 'effectiveDegrees'], defaultMeasurements: { temperature: '(23 ±5)ºC', humidity: '<80%UR', traceability: 'Intensidade do Vento - Certificado de Calibração Nº S087661/2023 da K&L - Válido até 11/2027' }, defaultPoints: [
       { reference: '1,0', reading: '1,3', error: '0,3', uncertainty: '3,1', effectiveDegrees: '>100' },
       { reference: '5,0', reading: '5,2', error: '0,2', uncertainty: '3,1', effectiveDegrees: '>100' },
       { reference: '10,0', reading: '10,2', error: '0,2', uncertainty: '3,1', effectiveDegrees: '>100' }
