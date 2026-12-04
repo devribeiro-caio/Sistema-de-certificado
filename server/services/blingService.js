@@ -142,8 +142,9 @@ function mapBlingOrder(payload, requestedNumber) {
       modelCode: String(modelCode),
       modelName: String(modelName),
       serialNumber: String(firstNonEmpty(source.numeroSerieEquipamento, source.numeroSerie, legacyItem.numeroSerie, legacyItem.serie)),
-    description: String(firstNonEmpty(source.observacoes, equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
+      description: String(firstNonEmpty(equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
+    receivingObservation: String(firstNonEmpty(source.observacoes, source.observacao, source.observacoesInternas)),
     measurementDefaults,
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
@@ -180,7 +181,7 @@ async function cacheMappedOrder(mapped, source = 'BLING') {
 
   return ServiceOrder.findOneAndUpdate(
     { number: mapped.number },
-    { $set: { blingId: mapped.blingId, customer: customer._id, equipment: mapped.equipment, measurementDefaults: mapped.measurementDefaults || {}, openedAt: mapped.openedAt, rawBling: mapped.rawBling, source } },
+    { $set: { blingId: mapped.blingId, customer: customer._id, equipment: mapped.equipment, measurementDefaults: mapped.measurementDefaults || {}, receivingObservation: mapped.receivingObservation || '', openedAt: mapped.openedAt, rawBling: mapped.rawBling, source } },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   );
 }

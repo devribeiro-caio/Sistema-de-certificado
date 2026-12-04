@@ -88,11 +88,12 @@ function streamCertificatePdf(certificate, res) {
   document.fontSize(9).fillColor(FORMIS_MUTED).text(`Certificado: ${certificate.certificateNumber}  |  Revisao: ${certificate.templateSnapshot.revision}`);
   document.moveDown().strokeColor(FORMIS_BLUE).lineWidth(1.5).moveTo(50, document.y).lineTo(545, document.y).stroke().lineWidth(1).moveDown();
   document.fillColor(FORMIS_NAVY).fontSize(11).text('IDENTIFICACAO').fontSize(10).fillColor(FORMIS_TEXT);
-  const equipmentLabel = certificate.equipment.description || certificate.equipment.modelName || certificate.equipment.modelCode;
+  const equipmentLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
   const modelLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
   document.text(`Cliente: ${certificate.customer.legalName}`).text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${equipmentLabel}`).text(`Modelo: ${modelLabel}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
   if (certificate.equipment.manufacturer) document.text(`Fabricante: ${certificate.equipment.manufacturer}`);
-  if (certificate.equipment.description) document.text(`Descricao: ${certificate.equipment.description}`);
+  const receivingObservation = certificate.serviceOrder?.receivingObservation || certificate.equipment.receivingObservation;
+  if (receivingObservation) document.text(`Observacao do recebimento: ${receivingObservation}`);
   document.moveDown().text(certificate.templateSnapshot.introText);
   document.x = 50;
   if (certificate.templateSnapshot.templateKey === 'barometer-altimeter') {
