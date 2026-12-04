@@ -141,4 +141,25 @@ function measurementsFromBaseModel(equipmentName, sourceDirectory) {
   try { return parseWorkbook(path.join(folder, file)); } catch (error) { console.error(`Falha ao ler modelo-base ${file}:`, error.message); return {}; }
 }
 
-module.exports = { measurementsFromExcel, measurementsFromBaseModel };
+function technicalFiles(root = process.env.CERTIFICATES_2026_DIR || DEFAULT_ROOT) {
+  const files = [];
+  const visit = (directory) => {
+    if (!fs.existsSync(directory)) return;
+    for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, item.name);
+      if (item.isDirectory()) visit(fullPath);
+      else if (/\.(xls|xlsx|xlsm)$/i.test(item.name)) {
+        const orderNumber = orderNumberFromFile(item.name);
+        if (orderNumber) files.push({ fullPath, fileName: item.name, orderNumber });
+      }
+    }
+  };
+  visit(root);
+  return files;
+}
+
+function measurementsFromFile(filePath) {
+  return parseWorkbook(filePath);
+}
+
+module.exports = { measurementsFromBaseModel, measurementsFromExcel, measurementsFromFile, technicalFiles };

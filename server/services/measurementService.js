@@ -1,18 +1,20 @@
 const { measurementsFromBaseModel, measurementsFromExcel } = require('./excelCertificateService');
+const { measurementsFromSynchronizedData } = require('./technicalDataService');
 
 function hasValue(value) {
   return value !== undefined && value !== null && String(value).trim() !== '';
 }
 
-function resolveMeasurements(order, template, current = {}) {
+async function resolveMeasurements(order, template, current = {}) {
   const base = measurementsFromBaseModel(
     template?.equipmentModel?.name || order?.equipment?.modelName,
     template?.sourceDirectory || template?.equipmentModel?.sourceDirectory
   );
   const excel = measurementsFromExcel(order?.number);
+  const synchronized = await measurementsFromSynchronizedData(order?.number);
   const defaults = order?.measurementDefaults || {};
   const templateDefaults = template?.measurementConfig?.defaultMeasurements || {};
-  return { ...templateDefaults, ...base, ...defaults, ...excel, ...current };
+  return { ...templateDefaults, ...base, ...synchronized, ...defaults, ...excel, ...current };
 }
 
 function missingRequiredFields(template, measurements) {

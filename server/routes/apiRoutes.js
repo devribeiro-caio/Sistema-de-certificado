@@ -6,6 +6,7 @@ const catalog = require('../controllers/catalogController');
 const serviceOrders = require('../controllers/serviceOrderController');
 const certificates = require('../controllers/certificateController');
 const blingOAuth = require('../controllers/blingOAuthController');
+const technicalData = require('../controllers/technicalDataController');
 
 const router = Router();
 
@@ -24,6 +25,7 @@ router.get('/customers', requireAuth, requireAdmin, catalog.listCustomers);
 
 router.get('/service-orders/:number', requireAuth, requireAdmin, serviceOrders.getServiceOrder);
 router.post('/bling/orders/sync', requireAuth, requireAdmin, serviceOrders.syncServiceOrder);
+router.post('/technical-data/sync', requireAuth, requireAdmin, technicalData.syncTechnicalData);
 router.delete('/service-orders/:number', requireAuth, requireAdmin, serviceOrders.deleteServiceOrder);
 
 router.get('/certificates', requireAuth, certificates.listCertificates);

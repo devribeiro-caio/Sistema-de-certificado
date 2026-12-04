@@ -28,7 +28,7 @@ async function reprocessCertificate(req, res, next) {
     if (!certificate) return res.status(404).json({ error: 'Certificado nao encontrado.' });
     const template = await templateForOrder(certificate.serviceOrder.equipment);
     if (!template) return res.status(422).json({ error: 'Nao foi possivel localizar o template do equipamento desta OS.' });
-    const measurements = resolveMeasurements(certificate.serviceOrder, template, {});
+    const measurements = await resolveMeasurements(certificate.serviceOrder, template, {});
     const missing = missingRequiredFields(template, measurements);
     if (missing.length) return res.status(400).json({ error: `Nao foi possivel completar: ${missing.map((field) => field.label).join(', ')}.` });
     certificate.measurements = measurements;
@@ -45,7 +45,7 @@ async function issueCertificate(req, res, next) {
     const edits = req.body.orderEdits || {};
     const template = await templateForOrder({ ...order.equipment.toObject?.(), ...order.equipment, ...edits });
     if (!template) return res.status(422).json({ error: `Nao existe certificado cadastrado para o modelo ${order.equipment.modelCode}.` });
-    const measurements = resolveMeasurements(order, template, req.body.measurements || {});
+    const measurements = await resolveMeasurements(order, template, req.body.measurements || {});
     const missing = missingRequiredFields(template, measurements);
     if (missing.length) return res.status(400).json({ error: `Preencha: ${missing.map((field) => field.label).join(', ')}.` });
     const hasTechnicalData = Object.values(measurements).some((value) => String(value ?? '').trim());
