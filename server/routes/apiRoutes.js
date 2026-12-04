@@ -24,6 +24,7 @@ router.get('/customers', requireAuth, requireAdmin, catalog.listCustomers);
 
 router.get('/service-orders/:number', requireAuth, requireAdmin, serviceOrders.getServiceOrder);
 router.post('/bling/orders/sync', requireAuth, requireAdmin, serviceOrders.syncServiceOrder);
+router.delete('/service-orders/:number', requireAuth, requireAdmin, serviceOrders.deleteServiceOrder);
 
 router.get('/certificates', requireAuth, certificates.listCertificates);
 router.post('/certificates', requireAuth, requireAdmin, certificates.issueCertificate);

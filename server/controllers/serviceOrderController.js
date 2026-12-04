@@ -1,6 +1,9 @@
 const { cacheMappedOrder, mapBlingOrder, resolveServiceOrder } = require('../services/blingService');
 const { templateForOrder } = require('../services/templateService');
 const { measurementsFromBaseModel, measurementsFromExcel } = require('../services/excelCertificateService');
+const Certificate = require('../models/Certificate');
+const ServiceOrder = require('../models/ServiceOrder');
+const { normalizeOrderNumber } = require('../utils/formatters');
 
 async function getServiceOrder(req, res, next) {
   try {
@@ -24,4 +27,16 @@ async function syncServiceOrder(req, res, next) {
   } catch (error) { return next(error); }
 }
 
-module.exports = { getServiceOrder, syncServiceOrder };
+async function deleteServiceOrder(req, res, next) {
+  try {
+    const number = normalizeOrderNumber(req.params.number);
+    const order = await ServiceOrder.findOne({ number });
+    if (!order) return res.status(404).json({ error: 'OS nao encontrada na base local.' });
+    const certificates = await Certificate.countDocuments({ serviceOrder: order._id });
+    if (certificates) return res.status(409).json({ error: 'Nao e possivel excluir esta OS porque ja existem certificados vinculados a ela.' });
+    await ServiceOrder.deleteOne({ _id: order._id });
+    return res.json({ message: `OS ${number} excluida da base local.` });
+  } catch (error) { return next(error); }
+}
+
+module.exports = { deleteServiceOrder, getServiceOrder, syncServiceOrder };
