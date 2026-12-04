@@ -22,7 +22,9 @@ const gasFields = (gas, unit) => [
   field(`${gas}ConventionalValue`, `Valor convencional - ${gas.toUpperCase()}`, unit),
   field(`${gas}IndicatedValue`, `Valor indicado - ${gas.toUpperCase()}`, unit),
   field(`${gas}Error`, `Erro - ${gas.toUpperCase()}`, unit),
-  field(`${gas}Uncertainty`, `Incerteza - ${gas.toUpperCase()}`, unit)
+  field(`${gas}Uncertainty`, `±IE - ${gas.toUpperCase()}`, unit),
+  field(`${gas}CoverageFactor`, `k - ${gas.toUpperCase()}`),
+  field(`${gas}EffectiveDegrees`, `Veff - ${gas.toUpperCase()}`)
 ];
 
 function detectorGasFields(name) {

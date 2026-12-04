@@ -41,7 +41,9 @@ function gasResult(rows, gas) {
     conventionalValue: clean(row[10]),
     indicatedValue: clean(row[12]),
     error: clean(row[14]),
-    uncertainty: clean(row[16])
+    uncertainty: clean(row[16]),
+    coverageFactor: clean(row[18]),
+    effectiveDegrees: clean(row[19])
   };
 }
 
@@ -70,6 +72,8 @@ function parseWorkbook(filePath) {
         measurements[`${key}IndicatedValue`] = result.indicatedValue;
         measurements[`${key}Error`] = result.error;
         measurements[`${key}Uncertainty`] = result.uncertainty;
+        measurements[`${key}CoverageFactor`] = result.coverageFactor;
+        measurements[`${key}EffectiveDegrees`] = result.effectiveDegrees;
       }
     }
     const knownGases = new Set(['CO', 'O2', 'LEL', 'H2S']);
@@ -124,4 +128,16 @@ function measurementsFromExcel(orderNumber) {
   try { return parseWorkbook(filePath); } catch (error) { console.error(`Falha ao ler planilha da OS ${order}:`, error.message); return {}; }
 }
 
-module.exports = { measurementsFromExcel };
+function measurementsFromBaseModel(equipmentName) {
+  const root = getIndex().root;
+  if (!equipmentName || !fs.existsSync(root)) return {};
+  const normalized = clean(equipmentName).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  const directory = fs.readdirSync(root, { withFileTypes: true }).find((item) => item.isDirectory() && clean(item.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase() === normalized);
+  if (!directory) return {};
+  const folder = path.join(root, directory.name);
+  const file = fs.readdirSync(folder).find((name) => /\.(xls|xlsx|xlsm)$/i.test(name) && !/^\d+(-\d{2})?\s*-/.test(name));
+  if (!file) return {};
+  try { return parseWorkbook(path.join(folder, file)); } catch (error) { console.error(`Falha ao ler modelo-base ${file}:`, error.message); return {}; }
+}
+
+module.exports = { measurementsFromExcel, measurementsFromBaseModel };

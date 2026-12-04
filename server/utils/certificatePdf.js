@@ -24,14 +24,14 @@ function writeBarometerResults(document, certificate) {
 function writeDetectorGasResults(document, certificate) {
   const measurements = certificate.measurements || {};
   const fields = certificate.templateSnapshot.measurementFields || [];
-  const gasFields = new Set(['co', 'o2', 'lel', 'h2s'].flatMap((gas) => [`${gas}ConventionalValue`, `${gas}IndicatedValue`, `${gas}Error`, `${gas}Uncertainty`]));
+  const gasFields = new Set(['co', 'o2', 'lel', 'h2s'].flatMap((gas) => [`${gas}ConventionalValue`, `${gas}IndicatedValue`, `${gas}Error`, `${gas}Uncertainty`, `${gas}CoverageFactor`, `${gas}EffectiveDegrees`]));
   const gasRows = [['CO', 'ppm', 'co'], ['O2', '%vol', 'o2'], ['LEL', '%LEL', 'lel'], ['H2S', 'ppm', 'h2s']]
     .filter(([, , gas]) => fields.some((field) => field.key.startsWith(gas)));
   const commonFields = fields.filter((field) => !gasFields.has(field.key) && field.key !== 'additionalGasResults');
   document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
   commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   document.moveDown(.5).fillColor('#10252d').fontSize(11).text('RESULTADOS POR GAS').moveDown(.4);
-  const columns = [['Gas', 62], ['Valor convencional', 108], ['Valor indicado', 108], ['Erro', 90], ['Incerteza', 107]];
+  const columns = [['Gas', 55], ['VC', 75], ['VM', 75], ['Erro', 65], ['±IE', 75], ['k', 55], ['Veff', 95]];
   const left = 50;
   let y = document.y;
   let x = left;
@@ -39,7 +39,7 @@ function writeDetectorGasResults(document, certificate) {
   columns.forEach(([label, width]) => { document.rect(x, y, width, 22).fill(FORMIS_BLUE); document.fillColor('#fff').text(label, x + 4, y + 7, { width: width - 8, align: 'center' }); x += width; });
   y += 22;
   gasRows.forEach(([label, unit, gas]) => {
-    const values = [`${label} (${unit})`, measurements[`${gas}ConventionalValue`] || '-', measurements[`${gas}IndicatedValue`] || '-', measurements[`${gas}Error`] || '-', measurements[`${gas}Uncertainty`] || '-'];
+    const values = [`${label} (${unit})`, measurements[`${gas}ConventionalValue`] || '-', measurements[`${gas}IndicatedValue`] || '-', measurements[`${gas}Error`] || '-', measurements[`${gas}Uncertainty`] || '-', measurements[`${gas}CoverageFactor`] || '-', measurements[`${gas}EffectiveDegrees`] || '-'];
     x = left;
     columns.forEach(([, width], index) => { document.rect(x, y, width, 22).fillColor(index === 0 ? '#EAF3F8' : '#fff').fill().strokeColor('#B8CBD8').stroke(); document.fillColor(FORMIS_TEXT).fontSize(8).text(String(values[index]), x + 4, y + 7, { width: width - 8, align: index === 0 ? 'left' : 'center' }); x += width; });
     y += 22;
