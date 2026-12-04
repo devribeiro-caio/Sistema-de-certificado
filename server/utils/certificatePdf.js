@@ -62,7 +62,7 @@ function writeSignatureBlock(document) {
 }
 
 function writeAnemometerResults(document, certificate) {
-  const measurements = certificate.measurements || {};
+  const measurements = { ...(certificate.templateSnapshot.measurementConfig?.defaultMeasurements || {}), ...(certificate.measurements || {}) };
   const fields = certificate.templateSnapshot.measurementFields || [];
   const commonFields = fields.filter((field) => !['referencePoints', 'conventionalValue', 'indicatedValue', 'error', 'uncertainty'].includes(field.key));
   document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
