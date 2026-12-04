@@ -4,6 +4,7 @@ const ServiceOrder = require('../models/ServiceOrder');
 const { templateForOrder } = require('../services/templateService');
 const { certificateScope, normalizeOrderNumber } = require('../utils/formatters');
 const { streamCertificatePdf } = require('../utils/certificatePdf');
+const { missingRequiredFields, resolveMeasurements } = require('../services/measurementService');
 
 async function listCertificates(req, res, next) {
   try { return res.json(await Certificate.find(certificateScope(req.user)).sort({ issuedAt: -1 }).populate('customer serviceOrder')); } catch (error) { return next(error); }
@@ -21,6 +22,22 @@ async function deleteCertificate(req, res, next) {
   } catch (error) { return next(error); }
 }
 
+async function reprocessCertificate(req, res, next) {
+  try {
+    const certificate = await Certificate.findById(req.params.id).populate('serviceOrder customer');
+    if (!certificate) return res.status(404).json({ error: 'Certificado nao encontrado.' });
+    const template = await templateForOrder(certificate.serviceOrder.equipment);
+    if (!template) return res.status(422).json({ error: 'Nao foi possivel localizar o template do equipamento desta OS.' });
+    const measurements = resolveMeasurements(certificate.serviceOrder, template, {});
+    const missing = missingRequiredFields(template, measurements);
+    if (missing.length) return res.status(400).json({ error: `Nao foi possivel completar: ${missing.map((field) => field.label).join(', ')}.` });
+    certificate.measurements = measurements;
+    certificate.templateSnapshot = { title: template.title, revision: template.revision, templateKey: template.templateKey, sourceDirectory: template.sourceDirectory, introText: template.introText, measurementConfig: template.measurementConfig, measurementFields: template.measurementFields };
+    await certificate.save();
+    return res.json(await certificate.populate('issuedBy'));
+  } catch (error) { return next(error); }
+}
+
 async function issueCertificate(req, res, next) {
   try {
     const order = await ServiceOrder.findOne({ number: normalizeOrderNumber(req.body.orderNumber) }).populate('customer');
@@ -28,9 +45,9 @@ async function issueCertificate(req, res, next) {
     const edits = req.body.orderEdits || {};
     const template = await templateForOrder({ ...order.equipment.toObject?.(), ...order.equipment, ...edits });
     if (!template) return res.status(422).json({ error: `Nao existe certificado cadastrado para o modelo ${order.equipment.modelCode}.` });
-    const missing = template.measurementFields.filter((field) => field.required && !String(req.body.measurements?.[field.key] || '').trim());
+    const measurements = resolveMeasurements(order, template, req.body.measurements || {});
+    const missing = missingRequiredFields(template, measurements);
     if (missing.length) return res.status(400).json({ error: `Preencha: ${missing.map((field) => field.label).join(', ')}.` });
-    const measurements = req.body.measurements || {};
     const hasTechnicalData = Object.values(measurements).some((value) => String(value ?? '').trim());
     if (!hasTechnicalData) return res.status(400).json({ error: 'Nenhum dado tecnico foi carregado para esta OS. Sincronize os modelos/Excel no servidor ou preencha os resultados antes de emitir.' });
     const equipment = {
@@ -77,4 +94,4 @@ async function downloadCertificatePdf(req, res, next) {
   } catch (error) { return next(error); }
 }
 
-module.exports = { deleteCertificate, downloadCertificatePdf, getCertificate, issueCertificate, listCertificates };
+module.exports = { deleteCertificate, downloadCertificatePdf, getCertificate, issueCertificate, listCertificates, reprocessCertificate };

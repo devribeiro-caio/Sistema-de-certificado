@@ -6,7 +6,7 @@ const certificateSchema = new mongoose.Schema({
   serviceOrder: { type: mongoose.Schema.Types.ObjectId, ref: 'ServiceOrder', required: true },
   customer: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
   equipment: { modelCode: String, modelName: String, manufacturer: String, serialNumber: String, description: String },
-  templateSnapshot: { title: String, revision: String, templateKey: String, introText: String, measurementConfig: mongoose.Schema.Types.Mixed, measurementFields: [mongoose.Schema.Types.Mixed] },
+  templateSnapshot: { title: String, revision: String, templateKey: String, sourceDirectory: String, introText: String, measurementConfig: mongoose.Schema.Types.Mixed, measurementFields: [mongoose.Schema.Types.Mixed] },
   measurements: mongoose.Schema.Types.Mixed,
   notes: { type: String, trim: true },
   issuedAt: { type: Date, default: Date.now },

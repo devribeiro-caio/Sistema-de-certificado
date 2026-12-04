@@ -1,0 +1,22 @@
+const { measurementsFromBaseModel, measurementsFromExcel } = require('./excelCertificateService');
+
+function hasValue(value) {
+  return value !== undefined && value !== null && String(value).trim() !== '';
+}
+
+function resolveMeasurements(order, template, current = {}) {
+  const base = measurementsFromBaseModel(
+    template?.equipmentModel?.name || order?.equipment?.modelName,
+    template?.sourceDirectory || template?.equipmentModel?.sourceDirectory
+  );
+  const excel = measurementsFromExcel(order?.number);
+  const defaults = order?.measurementDefaults || {};
+  const templateDefaults = template?.measurementConfig?.defaultMeasurements || {};
+  return { ...templateDefaults, ...base, ...defaults, ...excel, ...current };
+}
+
+function missingRequiredFields(template, measurements) {
+  return (template?.measurementFields || []).filter((field) => field.required && !hasValue(measurements?.[field.key]));
+}
+
+module.exports = { missingRequiredFields, resolveMeasurements };
