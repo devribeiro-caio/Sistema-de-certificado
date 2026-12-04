@@ -18,6 +18,9 @@ async function issueCertificate(req, res, next) {
     if (!template) return res.status(422).json({ error: `Nao existe certificado cadastrado para o modelo ${order.equipment.modelCode}.` });
     const missing = template.measurementFields.filter((field) => field.required && !String(req.body.measurements?.[field.key] || '').trim());
     if (missing.length) return res.status(400).json({ error: `Preencha: ${missing.map((field) => field.label).join(', ')}.` });
+    const measurements = req.body.measurements || {};
+    const hasTechnicalData = Object.values(measurements).some((value) => String(value ?? '').trim());
+    if (!hasTechnicalData) return res.status(400).json({ error: 'Nenhum dado tecnico foi carregado para esta OS. Sincronize os modelos/Excel no servidor ou preencha os resultados antes de emitir.' });
     const equipment = {
       modelCode: String(edits.modelCode || template.equipmentModel?.code || order.equipment.modelCode).trim().toUpperCase(),
       modelName: String(edits.modelName || template.equipmentModel?.name || order.equipment.modelName || '').trim(),
@@ -33,8 +36,8 @@ async function issueCertificate(req, res, next) {
       serviceOrder: order._id,
       customer: order.customer._id,
       equipment,
-      templateSnapshot: { title: template.title, revision: template.revision, templateKey: template.templateKey, introText: template.introText, measurementConfig: template.measurementConfig, measurementFields: template.measurementFields },
-      measurements: req.body.measurements || {},
+      templateSnapshot: { title: template.title, revision: template.revision, templateKey: template.templateKey, sourceDirectory: template.sourceDirectory, introText: template.introText, measurementConfig: template.measurementConfig, measurementFields: template.measurementFields },
+      measurements,
       notes: req.body.notes || '',
       issuedBy: req.user._id
     });

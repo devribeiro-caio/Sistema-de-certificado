@@ -44,6 +44,7 @@ async function seedEquipmentCatalog() {
           introText: 'Certificamos que o instrumento descrito foi submetido à calibração conforme os procedimentos aplicáveis do laboratório Formis.',
           measurementFields: fieldsForEquipment(entry.name),
           templateKey: templateKeyForEquipment(entry.name),
+          sourceDirectory: entry.sourceDirectory || entry.name,
           measurementConfig: measurementConfigForEquipment(entry.name)
         } }
       );
