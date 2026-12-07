@@ -34,6 +34,19 @@ function rowContaining(rows, pattern) {
   return rows.find((row) => row.some((value) => pattern.test(clean(value)))) || [];
 }
 
+function traceabilityFromRows(rows) {
+  const exact = rows.findIndex((row) => row.some((value) => /^(rastreabilidade|rastreabilidade dos padr[oõ]es?)$/i.test(clean(value))));
+  if (exact >= 0) {
+    const values = rows.slice(exact + 1, exact + 12).map((row) => clean(row.find(Boolean))).filter(Boolean);
+    if (values.length) return values.join(' | ');
+  }
+  const candidates = rows.flatMap((row) => {
+    const text = row.map(clean).filter(Boolean).join(' | ');
+    return /(?:certificado|padr[aã]o|rbc|inmetro|rastreabilidade|material de refer[eê]ncia|cilindro|lote)/i.test(text) && !/cliente|cnpj|endereco|endereço/i.test(text) ? [text] : [];
+  });
+  return [...new Set(candidates)].slice(0, 12).join(' | ');
+}
+
 function gasResult(rows, gas) {
   const row = rows.find((item) => new RegExp(`GÁS\\s+PADRÃO\\s+${gas}`, 'i').test(clean(item[6])));
   if (!row) return {};
@@ -59,8 +72,8 @@ function parseWorkbook(filePath) {
   if (date) measurements.calibrationDate = date;
   if (temperature) measurements.temperature = temperature;
   if (humidity) measurements.humidity = humidity;
-  const traceabilityStart = rows.findIndex((row) => row.some((value) => /^rastreabilidade$/i.test(clean(value))));
-  if (traceabilityStart >= 0) measurements.traceability = rows.slice(traceabilityStart + 1, traceabilityStart + 10).map((row) => clean(row.find(Boolean))).filter(Boolean).join(' | ');
+  const traceability = traceabilityFromRows(rows);
+  if (traceability) measurements.traceability = traceability;
   if (flat.some((value) => /gás\s+padrão\s+(co|o2|lel|h2s)/i.test(value))) {
     const gasRows = rows.filter((row) => /gás\s+padrão/i.test(clean(row[6])));
     measurements.gasStandards = gasRows.map((row) => clean(row[6])).join(' | ');
