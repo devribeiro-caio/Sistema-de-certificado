@@ -256,7 +256,7 @@ function mapBlingOrder(payload, requestedNumber) {
       )),
       description: String(firstNonEmpty(equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
-    receivingObservation: String(firstNonEmpty(source.observacoes, source.observacao, source.observacoesInternas, measurementDefaults.observations)),
+    receivingObservation: String(firstNonEmpty(measurementDefaults.observations, source.observacoes, source.observacao, source.observacoesInternas)),
     measurementDefaults,
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
