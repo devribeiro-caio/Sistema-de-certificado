@@ -15,8 +15,7 @@ function firstNonEmpty(...values) {
 }
 
 function formatCustomerAddress(customer) {
-  const rawAddress = customer?.endereco || customer?.enderecoCompleto || customer?.address || {};
-  const address = Array.isArray(rawAddress) ? rawAddress[0] || {} : rawAddress;
+  const address = customer?.endereco || customer?.enderecoCompleto || customer?.address || {};
   if (typeof address === 'string') return address.trim();
   return [
     firstNonEmpty(address.logradouro, address.endereco, address.rua),
@@ -113,16 +112,6 @@ async function findBlingProduct(baseUrl, code) {
   }
 }
 
-async function findBlingContact(baseUrl, contactId) {
-  if (!contactId) return null;
-  try {
-    const payload = await blingGet(`${baseUrl}/contatos/${encodeURIComponent(String(contactId))}`, undefined, 'consultar os dados do cliente');
-    return payload?.data || payload || null;
-  } catch (_) {
-    return null;
-  }
-}
-
 function mapBlingOrder(payload, requestedNumber) {
   const source = payload?.data || payload || {};
   const customer = source.contato || source.cliente || {};
@@ -152,7 +141,7 @@ function mapBlingOrder(payload, requestedNumber) {
   const equipment = source.equipamento;
   const equipmentText = typeof equipment === 'string'
     ? equipment
-    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo, serviceDescription, partDescription, source.descricaoEquipamento, source.nomeEquipamento, source.descricaoServico, source.descricao, source.titulo);
+    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo, serviceDescription, partDescription);
   const equipmentObjectCode = typeof equipment === 'object' && equipment
     ? firstNonEmpty(equipment.codigo, equipment.codigoModelo, equipment.referencia)
     : '';
@@ -165,17 +154,10 @@ function mapBlingOrder(payload, requestedNumber) {
     partLineCode,
     equipmentObjectCode,
     source.codigoEquipamento,
-    source.codigoProduto,
-    source.codigo,
     legacyProduct.codigo,
     legacyItem.codigo,
     legacyItem.modelo,
     source.modelo,
-    source.descricaoEquipamento,
-    source.nomeEquipamento,
-    source.descricaoServico,
-    source.descricao,
-    source.titulo,
     linkedProduct.codigo,
     equipmentText
   );
@@ -328,7 +310,7 @@ async function resolveServiceOrder(number) {
   const cachedSerial = String(cached?.equipment?.serialNumber || '').trim();
   // Reconsulta OS antigas que foram armazenadas antes da extração de
   // rastreabilidade. Depois que o dado existir no cache, evita nova chamada.
-  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial && cached.measurementDefaults?.traceability && cached.customer?.document && cached.customer?.address) return cached;
+  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial && cached.measurementDefaults?.traceability) return cached;
 
   const baseUrl = (process.env.BLING_BASE_URL || 'https://api.bling.com.br/Api/v3').replace(/\/+$/, '');
   const listPayload = await blingGet(
@@ -353,13 +335,6 @@ async function resolveServiceOrder(number) {
     'consultar os detalhes da ordem de servico'
   );
   let mapped = mapBlingOrder(detailPayload, normalizedNumber);
-  if ((!mapped.customer.address || !mapped.customer.document) && mapped.customer.externalId) {
-    const contact = await findBlingContact(baseUrl, mapped.customer.externalId);
-    if (contact) {
-      const source = detailPayload?.data || detailPayload || {};
-      mapped = mapBlingOrder({ ...source, contato: { ...(source.contato || {}), ...contact } }, normalizedNumber);
-    }
-  }
   if (/^\d+$/.test(String(mapped.equipment?.modelCode || '').trim())) {
     const product = await findBlingProduct(baseUrl, mapped.equipment.modelCode);
     if (product) {
