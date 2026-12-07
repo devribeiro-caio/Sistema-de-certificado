@@ -6,4 +6,11 @@ async function measurementsFromSynchronizedData(orderNumber) {
   return record?.measurements || {};
 }
 
-module.exports = { measurementsFromSynchronizedData };
+async function measurementsFromSynchronizedBase(template) {
+  const names = [template?.sourceDirectory, template?.equipmentModel?.name].filter(Boolean);
+  if (!names.length) return {};
+  const record = await TechnicalMeasurement.findOne({ recordType: 'EQUIPMENT_BASE', equipmentModel: { $in: names } }).lean();
+  return record?.measurements || {};
+}
+
+module.exports = { measurementsFromSynchronizedBase, measurementsFromSynchronizedData };

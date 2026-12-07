@@ -14,6 +14,20 @@ async function main() {
   if (login.data?.user?.role !== 'ADMIN') throw new Error('A conta do sincronizador precisa ter perfil ADMIN.');
   const token = login.data.token;
   const candidates = technicalFiles(root);
+  const baseFiles = [];
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const file = fs.readdirSync(path.join(root, entry.name)).find((name) => /\.(xls|xlsx|xlsm)$/i.test(name) && !/^OS?[\s_-]*\d+/i.test(name));
+    if (file) baseFiles.push({ equipmentModel: entry.name, fullPath: path.join(root, entry.name, file) });
+  }
+  for (const item of baseFiles) {
+    try {
+      const measurements = measurementsFromFile(item.fullPath);
+      if (!Object.keys(measurements).length) continue;
+      await axios.post(`${apiUrl}/technical-data/sync`, { recordType: 'EQUIPMENT_BASE', equipmentModel: item.equipmentModel, measurements, sourceUpdatedAt: fs.statSync(item.fullPath).mtime.toISOString() }, { headers: { Authorization: `Bearer ${token}` }, timeout: 30000 });
+      console.log(`Modelo-base sincronizado: ${item.equipmentModel}`);
+    } catch (error) { console.error(`Falha no modelo-base ${item.equipmentModel}: ${error.response?.data?.error || error.message}`); }
+  }
   const latestByOrder = new Map();
   for (const item of candidates) {
     const stat = fs.statSync(item.fullPath);
