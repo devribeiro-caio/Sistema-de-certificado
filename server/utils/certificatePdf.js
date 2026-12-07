@@ -5,6 +5,10 @@ const FORMIS_NAVY = '#123B5D';
 const FORMIS_TEXT = '#263F52';
 const FORMIS_MUTED = '#60788A';
 
+function hiddenMeasurementField(field) {
+  return /observa.{0,5}o\s+do\s+recebimento|embalar\s+produtos|padr[aã]o\s+de\s+refer[eê]ncia/i.test(`${field?.key || ''} ${field?.label || ''}`);
+}
+
 function writeBarometerResults(document, certificate) {
   const points = certificate.measurements?.points || [];
   if (!points.length) return;
@@ -27,7 +31,7 @@ function writeDetectorGasResults(document, certificate) {
   const gasFields = new Set(['co', 'o2', 'lel', 'h2s'].flatMap((gas) => [`${gas}ConventionalValue`, `${gas}IndicatedValue`, `${gas}Error`, `${gas}Uncertainty`, `${gas}CoverageFactor`, `${gas}EffectiveDegrees`]));
   const gasRows = [['CO', 'ppm', 'co'], ['O2', '%vol', 'o2'], ['LEL', '%LEL', 'lel'], ['H2S', 'ppm', 'h2s']]
     .filter(([, , gas]) => fields.some((field) => field.key.startsWith(gas)));
-  const commonFields = fields.filter((field) => !gasFields.has(field.key) && field.key !== 'additionalGasResults');
+  const commonFields = fields.filter((field) => !gasFields.has(field.key) && field.key !== 'additionalGasResults' && !hiddenMeasurementField(field));
   document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
   commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   document.moveDown(.5).fillColor('#10252d').fontSize(11).text('RESULTADOS POR GAS').moveDown(.4);
@@ -64,7 +68,7 @@ function writeSignatureBlock(document) {
 function writeAnemometerResults(document, certificate) {
   const measurements = { ...(certificate.templateSnapshot.measurementConfig?.defaultMeasurements || {}), ...(certificate.measurements || {}) };
   const fields = certificate.templateSnapshot.measurementFields || [];
-  const commonFields = fields.filter((field) => !['referencePoints', 'conventionalValue', 'indicatedValue', 'error', 'uncertainty'].includes(field.key));
+  const commonFields = fields.filter((field) => !['referencePoints', 'conventionalValue', 'indicatedValue', 'error', 'uncertainty'].includes(field.key) && !hiddenMeasurementField(field));
   document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
   commonFields.forEach((field) => document.fontSize(9).fillColor('#26363d').text(`${field.label}: ${measurements[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   document.moveDown(.5).fillColor('#10252d').fontSize(11).text('VELOCIDADE DO VENTO').moveDown(.4);
@@ -92,13 +96,11 @@ function streamCertificatePdf(certificate, res) {
   const modelLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
   document.text(`Cliente: ${certificate.customer.legalName}`).text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${equipmentLabel}`).text(`Modelo: ${modelLabel}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
   if (certificate.equipment.manufacturer) document.text(`Fabricante: ${certificate.equipment.manufacturer}`);
-  const receivingObservation = certificate.serviceOrder?.receivingObservation || certificate.equipment.receivingObservation;
-  if (receivingObservation) document.text(`Observacao do recebimento: ${receivingObservation}`);
   document.moveDown().text(certificate.templateSnapshot.introText);
   document.x = 50;
   if (certificate.templateSnapshot.templateKey === 'barometer-altimeter') {
     document.moveDown().fillColor('#10252d').fontSize(11).text('CONDICOES DA CALIBRACAO').moveDown(.3);
-    certificate.templateSnapshot.measurementFields.forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
+    certificate.templateSnapshot.measurementFields.filter((field) => !hiddenMeasurementField(field)).forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
     writeBarometerResults(document, certificate);
   } else if (certificate.templateSnapshot.templateKey === 'standard-detector-gases') {
     writeDetectorGasResults(document, certificate);
@@ -106,7 +108,7 @@ function streamCertificatePdf(certificate, res) {
     writeAnemometerResults(document, certificate);
   } else {
     document.moveDown().fillColor('#10252d').fontSize(11).text('RESULTADOS').moveDown(.4);
-    certificate.templateSnapshot.measurementFields.forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
+    certificate.templateSnapshot.measurementFields.filter((field) => !hiddenMeasurementField(field)).forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   }
   document.x = 50;
   if (certificate.notes) document.moveDown().text(`Observacoes: ${certificate.notes}`);
