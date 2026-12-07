@@ -30,8 +30,41 @@ function findValue(rows, pattern) {
   return '';
 }
 
+function findRawValue(rows, pattern) {
+  for (const row of rows) {
+    for (let index = 0; index < row.length; index += 1) {
+      if (pattern.test(clean(row[index]))) {
+        const next = row.slice(index + 1).find((value) => value !== undefined && value !== null && String(value).trim() !== '');
+        if (next !== undefined) return next;
+      }
+    }
+  }
+  return '';
+}
+
 function rowContaining(rows, pattern) {
   return rows.find((row) => row.some((value) => pattern.test(clean(value)))) || [];
+}
+
+function formatCalibrationDate(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const day = String(value.getUTCDate()).padStart(2, '0');
+    const month = String(value.getUTCMonth() + 1).padStart(2, '0');
+    return `${day}/${month}/${value.getUTCFullYear()}`;
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const parsed = XLSX.SSF.parse_date_code(value);
+    if (parsed) return `${String(parsed.d).padStart(2, '0')}/${String(parsed.m).padStart(2, '0')}/${parsed.y}`;
+  }
+  const text = clean(value);
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T|$)/);
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+  const brazilian = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$/);
+  if (brazilian) {
+    const year = brazilian[3].length === 2 ? `20${brazilian[3]}` : brazilian[3];
+    return `${brazilian[1].padStart(2, '0')}/${brazilian[2].padStart(2, '0')}/${year}`;
+  }
+  return text;
 }
 
 function traceabilityFromRows(rows) {
@@ -64,9 +97,10 @@ function parseWorkbook(filePath) {
   const workbook = XLSX.readFile(filePath, { cellFormula: false, cellDates: true });
   const reportName = workbook.SheetNames.find((name) => /relat/i.test(name)) || workbook.SheetNames[0];
   const rows = XLSX.utils.sheet_to_json(workbook.Sheets[reportName], { header: 1, defval: '', raw: false });
+  const rawRows = XLSX.utils.sheet_to_json(workbook.Sheets[reportName], { header: 1, defval: '', raw: true });
   const flat = valuesFromRows(rows);
   const measurements = {};
-  const date = findValue(rows, /data\s+de\s+calibra/i);
+  const date = formatCalibrationDate(findRawValue(rawRows, /data\s+de\s+calibra/i));
   const temperature = findValue(rows, /^\(?temperatura/i);
   const humidity = findValue(rows, /^(umidade|UR)/i);
   if (date) measurements.calibrationDate = date;
