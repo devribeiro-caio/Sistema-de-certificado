@@ -14,6 +14,20 @@ function firstNonEmpty(...values) {
   return values.find((value) => value !== undefined && value !== null && String(value).trim() !== '') ?? '';
 }
 
+function formatCustomerAddress(customer) {
+  const address = customer?.endereco || customer?.enderecoCompleto || customer?.address || {};
+  if (typeof address === 'string') return address.trim();
+  return [
+    firstNonEmpty(address.logradouro, address.endereco, address.rua),
+    firstNonEmpty(address.numero),
+    firstNonEmpty(address.complemento),
+    firstNonEmpty(address.bairro),
+    firstNonEmpty(address.municipio, address.cidade),
+    firstNonEmpty(address.uf, address.estado),
+    address.cep ? `CEP ${address.cep}` : ''
+  ].filter(Boolean).join(', ');
+}
+
 function asArray(value) {
   if (Array.isArray(value)) return value;
   return value ? [value] : [];
@@ -180,6 +194,7 @@ function mapBlingOrder(payload, requestedNumber) {
       legalName: firstNonEmpty(customer.nome, customer.razaoSocial, 'Cliente sem nome'),
       tradeName: firstNonEmpty(customer.fantasia),
       document: firstNonEmpty(customer.numeroDocumento, customer.documento, customer.cnpj, customer.cpf),
+      address: formatCustomerAddress(customer),
       email: firstNonEmpty(customer.email),
       phone: firstNonEmpty(customer.telefone, customer.celular)
     },

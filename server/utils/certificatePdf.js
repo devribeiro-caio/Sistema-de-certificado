@@ -94,7 +94,10 @@ function streamCertificatePdf(certificate, res) {
   document.fillColor(FORMIS_NAVY).fontSize(11).text('IDENTIFICACAO').fontSize(10).fillColor(FORMIS_TEXT);
   const equipmentLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
   const modelLabel = certificate.equipment.modelName || certificate.equipment.modelCode;
-  document.text(`Cliente: ${certificate.customer.legalName}`).text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${equipmentLabel}`).text(`Modelo: ${modelLabel}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
+  document.text(`Cliente: ${certificate.customer.legalName}`);
+  if (certificate.customer.address) document.text(`Endereco: ${certificate.customer.address}`);
+  if (certificate.customer.document) document.text(`CPF/CNPJ: ${certificate.customer.document}`);
+  document.text(`Ordem de servico: ${certificate.serviceOrder.number}`).text(`Equipamento: ${equipmentLabel}`).text(`Modelo: ${modelLabel}    Serie: ${certificate.equipment.serialNumber || 'Nao informada'}`);
   if (certificate.equipment.manufacturer) document.text(`Fabricante: ${certificate.equipment.manufacturer}`);
   document.moveDown().text(certificate.templateSnapshot.introText);
   document.x = 50;
