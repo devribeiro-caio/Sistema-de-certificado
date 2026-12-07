@@ -46,6 +46,7 @@ async function templateForOrder(equipment = {}) {
   if (searchableText) {
     const models = await EquipmentModel.find({ active: true }).lean();
     const requestedGasCount = gasCount(searchableText);
+    const isBreathalyzer = searchableText.includes('BAFOMETRO') && searchableText.includes('ETILOMETRO');
     const ranked = models
       .map((model) => {
         const aliases = [model.code, model.name, ...(model.aliases || [])]
@@ -59,9 +60,10 @@ async function templateForOrder(equipment = {}) {
         const modelGasCount = gasCount(`${model.code} ${model.name} ${aliases.join(' ')}`);
         const gasBonus = requestedGasCount && modelGasCount === requestedGasCount ? 1000 : 0;
         const exactPhraseBonus = match.some((alias) => alias.includes('GASES')) ? 300 : 0;
+        const breathalyzerBonus = isBreathalyzer && searchKey(`${model.code} ${model.name}`).includes('ETILOMETRO') ? 2000 : 0;
         const phraseScore = match.length ? Math.max(...match.map((alias) => alias.length)) : 0;
         const wordScore = wordMatches.length * 20;
-        return { model, score: wordMatches.length ? gasBonus + exactPhraseBonus + Math.max(phraseScore, wordScore) : 0 };
+        return { model, score: wordMatches.length ? breathalyzerBonus + gasBonus + exactPhraseBonus + Math.max(phraseScore, wordScore) : 0 };
       })
       .filter((item) => item.score > 0)
       .sort((a, b) => b.score - a.score);
