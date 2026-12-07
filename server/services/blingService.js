@@ -198,6 +198,31 @@ function mapBlingOrder(payload, requestedNumber) {
   );
   const serviceOrderId = firstNonEmpty(source.id, source.idOrdemServico);
   const measurementDefaults = extractBlingMeasurementDefaults({ ...source, ...linkedProduct });
+  const serviceObservationValues = services.flatMap((line) => [
+    line?.observacoes,
+    line?.observacao,
+    line?.observacoesInternas,
+    line?.observacaoInterna,
+    line?.observacaoServico,
+    line?.observacoesDoServico,
+    line?.comentario,
+    line?.informacoesAdicionais,
+    line?.servico?.observacoes,
+    line?.servico?.observacao,
+    line?.produto?.observacoes,
+    line?.produto?.observacao
+  ]).flatMap((value) => Array.isArray(value) ? value : [value])
+    .filter((value) => typeof value === 'string' || typeof value === 'number')
+    .map((value) => String(value).trim())
+    .filter(Boolean);
+  if (serviceObservationValues.length) {
+    const serviceObservations = serviceObservationValues.map((value) => `Observações do serviço: ${value}`);
+    const existingObservations = String(measurementDefaults.observations || '').split(' | ').filter((value) => value && !serviceObservationValues.includes(value));
+    measurementDefaults.observations = [...new Set([
+      ...existingObservations,
+      ...serviceObservations
+    ])].join(' | ');
+  }
   const calibrationDate = extractBlingCalibrationDate(source);
   if (calibrationDate) measurementDefaults.calibrationDate = calibrationDate;
 
