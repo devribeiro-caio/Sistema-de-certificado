@@ -15,7 +15,8 @@ function firstNonEmpty(...values) {
 }
 
 function formatCustomerAddress(customer) {
-  const address = customer?.endereco || customer?.enderecoCompleto || customer?.address || {};
+  const rawAddress = customer?.endereco || customer?.enderecoCompleto || customer?.address || {};
+  const address = Array.isArray(rawAddress) ? rawAddress[0] || {} : rawAddress;
   if (typeof address === 'string') return address.trim();
   return [
     firstNonEmpty(address.logradouro, address.endereco, address.rua),
@@ -107,6 +108,16 @@ async function findBlingProduct(baseUrl, code) {
     );
     const products = Array.isArray(payload?.data) ? payload.data : Array.isArray(payload) ? payload : [];
     return products.find((product) => String(product?.codigo || '').trim() === normalizedCode) || products[0] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function findBlingContact(baseUrl, contactId) {
+  if (!contactId) return null;
+  try {
+    const payload = await blingGet(`${baseUrl}/contatos/${encodeURIComponent(String(contactId))}`, undefined, 'consultar os dados do cliente');
+    return payload?.data || payload || null;
   } catch (_) {
     return null;
   }
@@ -335,6 +346,13 @@ async function resolveServiceOrder(number) {
     'consultar os detalhes da ordem de servico'
   );
   let mapped = mapBlingOrder(detailPayload, normalizedNumber);
+  if ((!mapped.customer.address || !mapped.customer.document) && mapped.customer.externalId) {
+    const contact = await findBlingContact(baseUrl, mapped.customer.externalId);
+    if (contact) {
+      const source = detailPayload?.data || detailPayload || {};
+      mapped = mapBlingOrder({ ...source, contato: { ...(source.contato || {}), ...contact } }, normalizedNumber);
+    }
+  }
   if (/^\d+$/.test(String(mapped.equipment?.modelCode || '').trim())) {
     const product = await findBlingProduct(baseUrl, mapped.equipment.modelCode);
     if (product) {
