@@ -85,6 +85,13 @@ function measurementConfigForEquipment(name) {
       { point: '1100', referenceLoading: '1100.2', readingLoading: '1100.1', errorLoading: '-0.1', uncertaintyLoading: '1.60', coverageFactorLoading: '2.00', effectiveDegreesLoading: '∞', referenceUnloading: '1099.7', readingUnloading: '1100.2', errorUnloading: '0.5', uncertaintyUnloading: '1.40', coverageFactorUnloading: '2.00', effectiveDegreesUnloading: '∞' }
     ] } };
   }
+  if (String(name || '').toUpperCase().includes('ETILOMET')) {
+    return { defaultMeasurements: {
+      temperature: '(22 ±5)ºC',
+      humidity: '<80%UR',
+      traceability: 'Material de Referência (MRC) de Etanol em Água - Certificado DIMCI 1431/2025 - INMETRO - Validade DEZ/2026'
+    } };
+  }
   return templateKeyForEquipment(name) === 'anemometer-base'
     ? { points: [1, 5, 10], columns: ['reference', 'reading', 'error', 'uncertainty', 'effectiveDegrees'], defaultMeasurements: { temperature: '(23 ±5)ºC', humidity: '<80%UR', traceability: 'Intensidade do Vento - Certificado de Calibração Nº S087661/2023 da K&L - Válido até 11/2027' }, defaultPoints: [
       { reference: '1,0', reading: '1,3', error: '0,3', uncertainty: '3,1', effectiveDegrees: '>100' },

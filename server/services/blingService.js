@@ -141,7 +141,19 @@ function mapBlingOrder(payload, requestedNumber) {
     equipment: {
       modelCode: String(modelCode),
       modelName: String(modelName),
-      serialNumber: String(firstNonEmpty(source.numeroSerieEquipamento, source.numeroSerie, legacyItem.numeroSerie, legacyItem.serie)),
+      serialNumber: String(firstNonEmpty(
+        source.numeroSerieEquipamento,
+        source.numeroSerie,
+        source.serie,
+        equipment?.numeroSerie,
+        equipment?.numeroSerieEquipamento,
+        equipment?.serie,
+        equipment?.serialNumber,
+        legacyItem.numeroSerie,
+        legacyItem.serie,
+        legacyProduct.numeroSerie,
+        linkedProduct.numeroSerie
+      )),
       description: String(firstNonEmpty(equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
     receivingObservation: String(firstNonEmpty(source.observacoes, source.observacao, source.observacoesInternas)),
@@ -235,7 +247,8 @@ async function resolveServiceOrder(number) {
   const normalizedNumber = normalizeOrderNumber(number);
   const cached = await ServiceOrder.findOne({ number: normalizedNumber }).populate('customer');
   const cachedCode = String(cached?.equipment?.modelCode || '').trim();
-  if (cached && cachedCode && !/^\d+$/.test(cachedCode)) return cached;
+  const cachedSerial = String(cached?.equipment?.serialNumber || '').trim();
+  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial) return cached;
 
   const baseUrl = (process.env.BLING_BASE_URL || 'https://api.bling.com.br/Api/v3').replace(/\/+$/, '');
   const listPayload = await blingGet(
