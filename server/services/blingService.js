@@ -19,6 +19,40 @@ function asArray(value) {
   return value ? [value] : [];
 }
 
+function formatBlingDate(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return `${String(value.getUTCDate()).padStart(2, '0')}/${String(value.getUTCMonth() + 1).padStart(2, '0')}/${value.getUTCFullYear()}`;
+  }
+  const text = String(value ?? '').trim();
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+  const date = text.match(/\b(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})\b/);
+  if (date) return `${date[1].padStart(2, '0')}/${date[2].padStart(2, '0')}/${date[3].length === 2 ? `20${date[3]}` : date[3]}`;
+  return '';
+}
+
+function extractBlingCalibrationDate(source) {
+  const explicitKeys = /^(dataCalibracao|dataDaCalibracao|dataDeCalibracao|dataExecucao|dataRealizacao|dataConclusao|dataFinalizacao|dataServico)$/i;
+  const visit = (value) => {
+    if (!value || typeof value !== 'object') return '';
+    for (const [key, child] of Object.entries(value)) {
+      if (explicitKeys.test(key)) {
+        const date = formatBlingDate(child);
+        if (date) return date;
+      }
+      const nested = visit(child);
+      if (nested) return nested;
+    }
+    return '';
+  };
+  const fromFields = visit(source);
+  if (fromFields) return fromFields;
+  const text = [source.observacoes, source.observacao, source.observacoesInternas, source.informacoesAdicionais]
+    .filter(Boolean).join(' ');
+  const match = text.match(/(?:data\s+(?:da|de)\s+calibra(?:ção|cao|do)|calibra(?:ção|cao|do)\s+em)\s*[:=-]?\s*([0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4})/i);
+  return match ? formatBlingDate(match[1]) : '';
+}
+
 function extractBlingMeasurementDefaults(source) {
   const traceability = firstNonEmpty(
     source.rastreabilidade,
@@ -126,6 +160,8 @@ function mapBlingOrder(payload, requestedNumber) {
   );
   const serviceOrderId = firstNonEmpty(source.id, source.idOrdemServico);
   const measurementDefaults = extractBlingMeasurementDefaults({ ...source, ...linkedProduct });
+  const calibrationDate = extractBlingCalibrationDate(source);
+  if (calibrationDate) measurementDefaults.calibrationDate = calibrationDate;
 
   return {
     number: normalizeOrderNumber(firstNonEmpty(source.numero, source.numeroOrdem, requestedNumber)),

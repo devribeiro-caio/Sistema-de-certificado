@@ -30,6 +30,7 @@ async function resolveMeasurements(order, template, current = {}) {
   // técnico da própria OS ou uma edição manual feita na tela.
   if (excel.calibrationDate) resolved.calibrationDate = excel.calibrationDate;
   else if (synchronized.calibrationDate) resolved.calibrationDate = synchronized.calibrationDate;
+  else if (defaults.calibrationDate) resolved.calibrationDate = defaults.calibrationDate;
   else if (current.calibrationDate) resolved.calibrationDate = current.calibrationDate;
   else delete resolved.calibrationDate;
   if (resolved.calibrationDate) resolved.calibrationDate = normalizeCalibrationDate(resolved.calibrationDate);
