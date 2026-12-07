@@ -96,7 +96,7 @@ function parseWorkbook(filePath) {
   const barometerStart = rows.findIndex((row) => row.some((value) => /press[aã]o\s+si/i.test(clean(value))));
   if (barometerStart >= 0) {
     measurements.points = rows.slice(barometerStart + 2).map((row) => ({
-      point: Number.isFinite(Number(row[1])) ? String(Number(row[1]) * 10000).replace(/\.0$/, '') : clean(row[1]),
+      point: Number.isFinite(Number(row[1])) ? String(Math.round(Number(row[1]) * 10000 * 100) / 100).replace(/\.0$/, '') : clean(row[1]),
       referenceLoading: clean(row[3]), readingLoading: clean(row[5]), errorLoading: clean(row[7]), uncertaintyLoading: clean(row[9]),
       coverageFactorLoading: clean(row[11]), effectiveDegreesLoading: clean(row[12]),
       referenceUnloading: clean(row[14]), readingUnloading: clean(row[16]), errorUnloading: clean(row[18]), uncertaintyUnloading: clean(row[20]),
