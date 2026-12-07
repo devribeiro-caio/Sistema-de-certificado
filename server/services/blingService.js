@@ -54,13 +54,22 @@ function extractBlingCalibrationDate(source) {
 }
 
 function extractBlingMeasurementDefaults(source) {
+  const nestedValue = (pattern, value = source) => {
+    if (!value || typeof value !== 'object') return '';
+    for (const [key, child] of Object.entries(value)) {
+      if (pattern.test(key) && (typeof child === 'string' || typeof child === 'number')) return String(child);
+      const nested = nestedValue(pattern, child);
+      if (nested) return nested;
+    }
+    return '';
+  };
   const traceability = firstNonEmpty(
     source.rastreabilidade,
     source.traceabilidade,
     source.rastreabilidadeCalibracao,
-    source.traceabilidadeCalibracao,
     source.padraoRastreabilidade,
-    source.padraoReferencia?.rastreabilidade
+    source.padraoReferencia?.rastreabilidade,
+    nestedValue(/rastreabilidade|traceabilidade/i)
   );
   const referenceStandard = firstNonEmpty(source.padraoReferencia, source.padrao, source.standard, source.referenceStandard);
   const referenceCertificate = firstNonEmpty(source.certificadoPadrao, source.certificadoDoPadrao, source.certificadoReferencia, source.referenceCertificate);
