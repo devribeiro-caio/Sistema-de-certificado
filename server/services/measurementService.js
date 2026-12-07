@@ -15,7 +15,12 @@ async function resolveMeasurements(order, template, current = {}) {
   const synchronizedBase = await measurementsFromSynchronizedBase(template);
   const defaults = order?.measurementDefaults || {};
   const templateDefaults = template?.measurementConfig?.defaultMeasurements || {};
-  return { ...templateDefaults, ...base, ...synchronizedBase, ...synchronized, ...defaults, ...excel, ...current };
+  const resolved = { ...templateDefaults, ...base, ...synchronizedBase, ...synchronized, ...defaults, ...excel, ...current };
+  // A data do modelo/OS local vem do valor interno do Excel. Não deixe uma
+  // cópia sincronizada antiga, formatada como mm/d/yy, sobrescrevê-la.
+  if (excel.calibrationDate) resolved.calibrationDate = excel.calibrationDate;
+  else if (base.calibrationDate) resolved.calibrationDate = base.calibrationDate;
+  return resolved;
 }
 
 function missingRequiredFields(template, measurements) {
