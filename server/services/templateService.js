@@ -54,14 +54,21 @@ async function templateForOrder(equipment = {}) {
         const match = aliases
           .map((alias) => searchKey(alias))
           .filter((alias) => alias.length > 3 && searchableText.includes(alias));
+        const modelWords = searchKey(`${model.code} ${model.name}`).split(/\s+/).filter((word) => word.length > 3);
+        const wordMatches = modelWords.filter((word) => searchableText.includes(word));
         const modelGasCount = gasCount(`${model.code} ${model.name} ${aliases.join(' ')}`);
         const gasBonus = requestedGasCount && modelGasCount === requestedGasCount ? 1000 : 0;
         const exactPhraseBonus = match.some((alias) => alias.includes('GASES')) ? 300 : 0;
-        return { model, score: match.length ? gasBonus + exactPhraseBonus + Math.max(...match.map((alias) => alias.length)) : 0 };
+        const phraseScore = match.length ? Math.max(...match.map((alias) => alias.length)) : 0;
+        const wordScore = wordMatches.length * 20;
+        return { model, score: wordMatches.length ? gasBonus + exactPhraseBonus + Math.max(phraseScore, wordScore) : 0 };
       })
       .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score)[0];
-    if (ranked) return CertificateTemplate.findOne({ equipmentModel: ranked.model._id, active: true }).populate('equipmentModel');
+      .sort((a, b) => b.score - a.score);
+    for (const item of ranked) {
+      const template = await CertificateTemplate.findOne({ equipmentModel: item.model._id, active: true }).populate('equipmentModel');
+      if (template) return template;
+    }
   }
   return null;
 }
