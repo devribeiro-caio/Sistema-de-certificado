@@ -23,6 +23,10 @@ async function resolveMeasurements(order, template, current = {}) {
   const defaults = order?.measurementDefaults || {};
   const templateDefaults = template?.measurementConfig?.defaultMeasurements || {};
   const resolved = { ...templateDefaults, ...base, ...synchronizedBase, ...synchronized, ...defaults, ...excel, ...current };
+  const observations = [resolved.observations, defaults.observations, excel.observations, synchronized.observations, base.observations]
+    .map((value) => String(value ?? '').trim())
+    .filter(Boolean);
+  if (observations.length) resolved.observations = [...new Set(observations)].join(' | ');
   // A data do modelo/OS local vem do valor interno do Excel. Não deixe uma
   // cópia sincronizada antiga, formatada como mm/d/yy, sobrescrevê-la.
   // A data do modelo-base é apenas um exemplo e nunca representa a calibração

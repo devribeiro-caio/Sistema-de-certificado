@@ -88,11 +88,26 @@ function extractBlingMeasurementDefaults(source) {
   const referenceStandard = firstNonEmpty(source.padraoReferencia, source.padrao, source.standard, source.referenceStandard);
   const referenceCertificate = firstNonEmpty(source.certificadoPadrao, source.certificadoDoPadrao, source.certificadoReferencia, source.referenceCertificate);
   const text = firstNonEmpty(source.observacoes, source.observacao, source.descricao, source.informacoesAdicionais);
+  const observationValues = [];
+  const collectObservations = (value) => {
+    if (!value || typeof value !== 'object') return;
+    for (const [key, child] of Object.entries(value)) {
+      if (/(observa|observação|observacao|coment[aá]rio|informac[aã]o adicional|nota)/i.test(key)) {
+        if (typeof child === 'string' || typeof child === 'number') observationValues.push(String(child).trim());
+        else if (Array.isArray(child)) child.forEach((item) => {
+          if (typeof item === 'string' || typeof item === 'number') observationValues.push(String(item).trim());
+        });
+      }
+      if (child && typeof child === 'object') collectObservations(child);
+    }
+  };
+  collectObservations(source);
   const read = (pattern) => { const match = String(text).match(pattern); return match ? match[1].trim() : ''; };
   return {
     traceability: String(traceability || read(/(?:rastreabilidade|traceabilidade)\s*[:=-]\s*([^;\n|]+)/i)).trim(),
     referenceStandard: String(referenceStandard || read(/(?:padr[aã]o\s+de\s+refer[eê]ncia|padr[aã]o)\s*[:=-]\s*([^;\n|]+)/i)).trim(),
-    referenceCertificate: String(referenceCertificate || read(/(?:certificado\s+(?:do\s+)?padr[aã]o|certificado\s+de\s+refer[eê]ncia)\s*[:=-]\s*([^;\n|]+)/i)).trim()
+    referenceCertificate: String(referenceCertificate || read(/(?:certificado\s+(?:do\s+)?padr[aã]o|certificado\s+de\s+refer[eê]ncia)\s*[:=-]\s*([^;\n|]+)/i)).trim(),
+    observations: [...new Set(observationValues.filter(Boolean))].join(' | ')
   };
 }
 
@@ -216,7 +231,7 @@ function mapBlingOrder(payload, requestedNumber) {
       )),
       description: String(firstNonEmpty(equipmentText, serviceDescription, partDescription, legacyItem.descricao, source.descricao))
     },
-    receivingObservation: String(firstNonEmpty(source.observacoes, source.observacao, source.observacoesInternas)),
+    receivingObservation: String(firstNonEmpty(source.observacoes, source.observacao, source.observacoesInternas, measurementDefaults.observations)),
     measurementDefaults,
     openedAt: firstNonEmpty(source.data, source.dataAbertura, source.dataEmissao) || new Date(),
     rawBling: source
