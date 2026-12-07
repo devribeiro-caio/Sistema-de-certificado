@@ -93,6 +93,16 @@ function parseWorkbook(filePath) {
       reference: clean(row[8]), reading: clean(row[10]), error: clean(row[12]), uncertainty: clean(row[14]), effectiveDegrees: clean(row[17])
     })).filter((point) => point.reference && /^[-+]?\d/.test(point.reference)).slice(0, 20);
   }
+  const barometerStart = rows.findIndex((row) => row.some((value) => /press[aã]o\s+si/i.test(clean(value))));
+  if (barometerStart >= 0) {
+    measurements.points = rows.slice(barometerStart + 2).map((row) => ({
+      point: Number.isFinite(Number(row[1])) ? String(Number(row[1]) * 10000).replace(/\.0$/, '') : clean(row[1]),
+      referenceLoading: clean(row[3]), readingLoading: clean(row[5]), errorLoading: clean(row[7]), uncertaintyLoading: clean(row[9]),
+      coverageFactorLoading: clean(row[11]), effectiveDegreesLoading: clean(row[12]),
+      referenceUnloading: clean(row[14]), readingUnloading: clean(row[16]), errorUnloading: clean(row[18]), uncertaintyUnloading: clean(row[20]),
+      coverageFactorUnloading: clean(row[22]), effectiveDegreesUnloading: clean(row[23])
+    })).filter((point) => point.point && /^[-+]?\d/.test(point.point)).slice(0, 8);
+  }
   const notes = rowContaining(rows, /^observa/i).map(clean).filter(Boolean).join(' ');
   if (notes) measurements.observations = notes;
   return measurements;
