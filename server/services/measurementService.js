@@ -25,8 +25,13 @@ async function resolveMeasurements(order, template, current = {}) {
   const resolved = { ...templateDefaults, ...base, ...synchronizedBase, ...synchronized, ...defaults, ...excel, ...current };
   // A data do modelo/OS local vem do valor interno do Excel. Não deixe uma
   // cópia sincronizada antiga, formatada como mm/d/yy, sobrescrevê-la.
+  // A data do modelo-base é apenas um exemplo e nunca representa a calibração
+  // do equipamento localizado. Só aceitamos a data do Excel da OS, do registro
+  // técnico da própria OS ou uma edição manual feita na tela.
   if (excel.calibrationDate) resolved.calibrationDate = excel.calibrationDate;
-  else if (base.calibrationDate) resolved.calibrationDate = base.calibrationDate;
+  else if (synchronized.calibrationDate) resolved.calibrationDate = synchronized.calibrationDate;
+  else if (current.calibrationDate) resolved.calibrationDate = current.calibrationDate;
+  else delete resolved.calibrationDate;
   if (resolved.calibrationDate) resolved.calibrationDate = normalizeCalibrationDate(resolved.calibrationDate);
   return resolved;
 }
