@@ -310,7 +310,7 @@ async function resolveServiceOrder(number) {
   const cachedSerial = String(cached?.equipment?.serialNumber || '').trim();
   // Reconsulta OS antigas que foram armazenadas antes da extração de
   // rastreabilidade. Depois que o dado existir no cache, evita nova chamada.
-  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial && cached.measurementDefaults?.traceability) return cached;
+  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial && cached.measurementDefaults?.traceability && cached.customer?.document && cached.customer?.address) return cached;
 
   const baseUrl = (process.env.BLING_BASE_URL || 'https://api.bling.com.br/Api/v3').replace(/\/+$/, '');
   const listPayload = await blingGet(

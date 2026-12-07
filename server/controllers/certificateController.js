@@ -31,6 +31,7 @@ async function reprocessCertificate(req, res, next) {
     const measurements = await resolveMeasurements(certificate.serviceOrder, template, {});
     const missing = missingRequiredFields(template, measurements);
     if (missing.length) return res.status(400).json({ error: `Nao foi possivel completar: ${missing.map((field) => field.label).join(', ')}.` });
+    certificate.customer = certificate.serviceOrder.customer;
     certificate.measurements = measurements;
     certificate.templateSnapshot = { title: template.title, revision: template.revision, templateKey: template.templateKey, sourceDirectory: template.sourceDirectory, introText: template.introText, measurementConfig: template.measurementConfig, measurementFields: template.measurementFields };
     await certificate.save();
