@@ -30,7 +30,7 @@ function Field({ label, children, ...props }) {
   return <label className="field"><span>{label}</span>{children || <input {...props} />}</label>;
 }
 
-const hiddenMeasurementField = (field) => /observa.{0,5}o\s+do\s+recebimento|embalar\s+produtos|padr[aã]o\s+de\s+refer[eê]ncia/i.test(`${field?.key || ''} ${field?.label || ''}`);
+const hiddenMeasurementField = (field) => field?.key === 'observations' || /observa.{0,5}o\s+do\s+recebimento|observa.{0,8}t[eé]cnic|embalar\s+produtos|padr[aã]o\s+de\s+refer[eê]ncia/i.test(`${field?.key || ''} ${field?.label || ''}`);
 
 function Access({ onLogin }) {
   const [mode, setMode] = useState('login');
