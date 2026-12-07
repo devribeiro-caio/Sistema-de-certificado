@@ -5,6 +5,13 @@ function hasValue(value) {
   return value !== undefined && value !== null && String(value).trim() !== '';
 }
 
+function normalizeCalibrationDate(value) {
+  const text = String(value ?? '').trim();
+  const legacy = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2})$/);
+  if (legacy) return `${legacy[2].padStart(2, '0')}/${legacy[1].padStart(2, '0')}/20${legacy[3]}`;
+  return text;
+}
+
 async function resolveMeasurements(order, template, current = {}) {
   const base = measurementsFromBaseModel(
     template?.equipmentModel?.name || order?.equipment?.modelName,
@@ -20,6 +27,7 @@ async function resolveMeasurements(order, template, current = {}) {
   // cópia sincronizada antiga, formatada como mm/d/yy, sobrescrevê-la.
   if (excel.calibrationDate) resolved.calibrationDate = excel.calibrationDate;
   else if (base.calibrationDate) resolved.calibrationDate = base.calibrationDate;
+  if (resolved.calibrationDate) resolved.calibrationDate = normalizeCalibrationDate(resolved.calibrationDate);
   return resolved;
 }
 
