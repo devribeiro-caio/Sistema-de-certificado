@@ -53,11 +53,11 @@ function genericTablesFromRows(rows) {
     const header = source[index];
     const nonEmpty = header.filter(Boolean);
     const next = source[index + 1];
-    if (nonEmpty.length < 3 || next.filter(Boolean).length < 2) continue;
+    if (nonEmpty.length < 2 || next.filter(Boolean).length < 1) continue;
     const data = [];
-    for (let cursor = index + 1; cursor < source.length && data.length < 40; cursor += 1) {
+    for (let cursor = index + 1; cursor < source.length; cursor += 1) {
       const row = source[cursor];
-      if (row.filter(Boolean).length < 2) break;
+      if (row.filter(Boolean).length < 1) break;
       data.push(row.slice(0, 12));
     }
     if (!data.length) continue;
@@ -67,7 +67,7 @@ function genericTablesFromRows(rows) {
     tables.push({ title, headers: header.slice(0, 12), rows: data });
     index += data.length;
   }
-  return tables.slice(0, 6);
+  return tables;
 }
 
 function formatCalibrationDate(value) {

@@ -90,7 +90,7 @@ function writeGenericExcelTables(document, certificate) {
     document.moveDown(.5).fillColor(FORMIS_NAVY).fontSize(11).text(String(table.title || 'TABELA TÉCNICA').toUpperCase()).moveDown(.3);
     const headers = (table.headers || []).slice(0, 8);
     if (headers.length < 2) return;
-    const rows = (table.rows || []).slice(0, 40);
+    const rows = table.rows || [];
     const width = 495 / headers.length;
     const cell = (value) => String(value ?? '-').replace(/\s+/g, ' ').slice(0, 34);
     let y = document.y;
