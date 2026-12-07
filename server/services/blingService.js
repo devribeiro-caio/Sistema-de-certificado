@@ -152,7 +152,7 @@ function mapBlingOrder(payload, requestedNumber) {
   const equipment = source.equipamento;
   const equipmentText = typeof equipment === 'string'
     ? equipment
-    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo, serviceDescription, partDescription);
+    : firstNonEmpty(equipment?.descricao, equipment?.nome, equipment?.modelo, serviceDescription, partDescription, source.descricaoEquipamento, source.nomeEquipamento, source.descricaoServico, source.descricao, source.titulo);
   const equipmentObjectCode = typeof equipment === 'object' && equipment
     ? firstNonEmpty(equipment.codigo, equipment.codigoModelo, equipment.referencia)
     : '';
@@ -165,10 +165,17 @@ function mapBlingOrder(payload, requestedNumber) {
     partLineCode,
     equipmentObjectCode,
     source.codigoEquipamento,
+    source.codigoProduto,
+    source.codigo,
     legacyProduct.codigo,
     legacyItem.codigo,
     legacyItem.modelo,
     source.modelo,
+    source.descricaoEquipamento,
+    source.nomeEquipamento,
+    source.descricaoServico,
+    source.descricao,
+    source.titulo,
     linkedProduct.codigo,
     equipmentText
   );
