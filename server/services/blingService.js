@@ -293,7 +293,9 @@ async function resolveServiceOrder(number) {
   const cached = await ServiceOrder.findOne({ number: normalizedNumber }).populate('customer');
   const cachedCode = String(cached?.equipment?.modelCode || '').trim();
   const cachedSerial = String(cached?.equipment?.serialNumber || '').trim();
-  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial) return cached;
+  // Reconsulta OS antigas que foram armazenadas antes da extração de
+  // rastreabilidade. Depois que o dado existir no cache, evita nova chamada.
+  if (cached && cachedCode && !/^\d+$/.test(cachedCode) && cachedSerial && cached.measurementDefaults?.traceability) return cached;
 
   const baseUrl = (process.env.BLING_BASE_URL || 'https://api.bling.com.br/Api/v3').replace(/\/+$/, '');
   const listPayload = await blingGet(
