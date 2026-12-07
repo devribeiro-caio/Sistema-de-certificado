@@ -46,6 +46,30 @@ function rowContaining(rows, pattern) {
   return rows.find((row) => row.some((value) => pattern.test(clean(value)))) || [];
 }
 
+function genericTablesFromRows(rows) {
+  const source = rows.map((row) => row.map(clean));
+  const tables = [];
+  for (let index = 0; index < source.length - 1; index += 1) {
+    const header = source[index];
+    const nonEmpty = header.filter(Boolean);
+    const next = source[index + 1];
+    if (nonEmpty.length < 3 || next.filter(Boolean).length < 2) continue;
+    const data = [];
+    for (let cursor = index + 1; cursor < source.length && data.length < 40; cursor += 1) {
+      const row = source[cursor];
+      if (row.filter(Boolean).length < 2) break;
+      data.push(row.slice(0, 12));
+    }
+    if (!data.length) continue;
+    const title = index > 0 && source[index - 1].filter(Boolean).length <= 2
+      ? source[index - 1].filter(Boolean).join(' - ')
+      : 'Resultados';
+    tables.push({ title, headers: header.slice(0, 12), rows: data });
+    index += data.length;
+  }
+  return tables.slice(0, 6);
+}
+
 function formatCalibrationDate(value) {
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     const day = String(value.getUTCDate()).padStart(2, '0');
@@ -152,6 +176,8 @@ function parseWorkbook(filePath) {
   }
   const notes = rowContaining(rows, /^observa/i).map(clean).filter(Boolean).join(' ');
   if (notes) measurements.observations = notes;
+  const tables = genericTablesFromRows(rows);
+  if (tables.length) measurements.excelTables = tables;
   return measurements;
 }
 

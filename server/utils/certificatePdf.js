@@ -82,6 +82,33 @@ function writeAnemometerResults(document, certificate) {
   document.y = y + 8;
 }
 
+function writeGenericExcelTables(document, certificate) {
+  const tables = certificate.measurements?.excelTables || [];
+  if (!tables.length) return;
+  tables.forEach((table) => {
+    if (document.y > 690) document.addPage();
+    document.moveDown(.5).fillColor(FORMIS_NAVY).fontSize(11).text(String(table.title || 'TABELA TÉCNICA').toUpperCase()).moveDown(.3);
+    const headers = (table.headers || []).slice(0, 8);
+    if (headers.length < 2) return;
+    const rows = (table.rows || []).slice(0, 40);
+    const width = 495 / headers.length;
+    const cell = (value) => String(value ?? '-').replace(/\s+/g, ' ').slice(0, 34);
+    let y = document.y;
+    const drawRow = (values, header = false) => {
+      if (y > 750) { document.addPage(); y = 50; }
+      values.forEach((value, index) => {
+        const x = 50 + index * width;
+        document.rect(x, y, width, 18).fillColor(header ? FORMIS_BLUE : '#fff').fill().strokeColor('#B8CBD8').stroke();
+        document.fillColor(header ? '#fff' : FORMIS_TEXT).fontSize(7).text(cell(value), x + 3, y + 5, { width: width - 6, height: 10, ellipsis: true, align: header ? 'center' : 'left' });
+      });
+      y += 18;
+    };
+    drawRow(headers, true);
+    rows.forEach((row) => drawRow(headers.map((_, index) => row[index] || '-')));
+    document.y = y + 6;
+  });
+}
+
 function streamCertificatePdf(certificate, res) {
   const document = new PDFDocument({ margin: 50, size: 'A4' });
   res.setHeader('Content-Type', 'application/pdf');
@@ -113,6 +140,7 @@ function streamCertificatePdf(certificate, res) {
     document.moveDown().fillColor('#10252d').fontSize(11).text('RESULTADOS').moveDown(.4);
     certificate.templateSnapshot.measurementFields.filter((field) => !hiddenMeasurementField(field)).forEach((field) => document.fontSize(10).fillColor('#26363d').text(`${field.label}: ${certificate.measurements?.[field.key] || '-'}${field.unit ? ` ${field.unit}` : ''}`));
   }
+  writeGenericExcelTables(document, certificate);
   document.x = 50;
   if (certificate.notes) document.moveDown().text(`Observacoes: ${certificate.notes}`);
   document.x = 50;
